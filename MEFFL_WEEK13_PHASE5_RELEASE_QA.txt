@@ -1,0 +1,48 @@
+MEFFL 2026 WEEK 13 — PHASE 5 INDEPENDENT STATIC/RUNTIME RELEASE GATE
+
+Status: PASS. 196 checks; 0 failures.
+Baseline: 717901d107588cfc46032f05ab7277a256c86869
+Cache key: meffl-20261202-w13p5
+
+All 13 changed/new JavaScript files parse. All 195 local HTML script/stylesheet references resolve. All 22 data-driven HTML pages use the current cache key for their dynamic dependencies (98 references).
+Loader: 87 unique modules. Original 79 names/order/query values preserved except the deliberately refreshed shared Wednesday helper; six new factual modules precede model and editorial.
+All 210 protected baseline files remain byte-identical, including CNAME, collector, historical source, Purdy automation/data/assets and branding. Numerical engine code is unchanged outside the two needs/rendering lines.
+Normalized source keeps original validation false beside documented repaired validation true; raw captures, account text and private Yahoo URLs are excluded. The uploaded source hash is unchanged.
+Preserved: 55 old finals, 241 historical games, 12 old forecast locks, 11 old import snapshots/articles, 110 previous lineup autopsies and 199 previous acquisition receipts. Final state: 60 current finals, 301 total games, 13 locks, 246 transaction rows, 120 lineup autopsies, 221 acquisition player receipts, 100 available players (95 FA / 5 W), and $550 FAAB remaining.
+All 33 VM render states completed without invalid values or runtime warnings; all 51 local rendered navigation targets exist. Current articles, roster focus, BYE/empty-slot notices, clinch/elimination wording and record overlay are verified.
+Record overlay correctly identifies Tom at 180.04 above the prior 173.96 regular-season high; 101.88 is only the weekly winning margin. Overlay duplicate guard passes.
+Prior passing 122-check factual/idempotency audit, 12 focused trade-receipt checks and independent model audit reused. Current five forecasts and Week 12 grading retain the intended locked values.
+
+VERIFICATION BOUNDARY
+This receipt covers source, dependency, VM render-function and minimal-DOM checks. It does not claim browser layout, mobile/responsive checks, publication, or live-site verification.
+
+
+PHASE 5 ROOT BROWSER PREVIEW AUDIT
+
+Status: PASS. 34 actual desktop browser page states, at 1348 CSS-pixel document width.
+Managed preview was staged from 240 tracked source files with a source-hash manifest.
+All 34 states loaded without page overflow, broken images, NaN/undefined/object
+placeholders, or application-origin console warnings/errors.
+
+Page matrix and rendered table-body row counts:
+Home 0; 2026 War Room 53; Predictions 87; Power Rankings 20; Playoff Odds 10;
+Analytics 272; Moves & Trades 10; Waiver Wire 110; Weekly Write-Ups 15;
+Schedule 0; Head-to-Head 362; Record Book 19; Season History 0;
+2023 Season 19; 2024 Season 21; 2025 Season 21; Week 12 recap 5;
+Week 13 preview 5; Franchise Files 0; Draft History 30; Trophy Case 11;
+Press Room 0; Keeper History 35; Wall of Shame 0;
+Franchise pages: Tommy 16, Harry 16, Christopher 16, Tom 16, Andrew 16,
+Matt F. 16, Matty B. 16, Owen 16, Patrick 15, Danny 15.
+
+All ten franchise pages show Week 12 results, Week 13 fixtures and current roster
+focus. The three capture notices exactly preserve Spencer Shrader's K-slot bye,
+Tyler Warren's TE-slot bye and Christopher's empty DEF slot. All ten War Room
+roster-focus entries are present. Waiver tables contain 15 QB, 25 RB, 25 WR,
+15 TE, 10 K and 10 DEF rows, in addition to ten FAAB rows. J.K. Dobbins occurs
+once in the running-back table; editorial references are not extra pool rows.
+The 301-game archive, frozen five-game preview, new recap, updated forecasts and
+record notice are visible. Home, Record Book and Week 13 preview were also
+visually inspected in browser screenshots; branding and layout remain intact.
+
+This is desktop preview verification. Publication and live-domain checks follow
+in Phase 6; no mobile-device check is claimed here.
