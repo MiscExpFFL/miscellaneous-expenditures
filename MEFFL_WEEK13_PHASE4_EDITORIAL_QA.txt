@@ -1,0 +1,41 @@
+MEFFL WEEK 13 — PHASE 4 EDITORIAL QA
+
+PASS: final-source and model reconciliation, pending root integration/browser QA.
+
+Permanent Week 12 recap: “Tom Rewrites His Own Record,” 893 words.
+Locked Week 13 preview: “The Leaders Meet, the Lineups Need Work,” 1,071 words.
+Five completed matchup recaps, five upcoming previews, eight recap awards and eight preview awards.
+Ten source-backed currentRosterNeeds entries supplied for current War Room and franchise use.
+
+All completed scores agree with normalized source. Tom’s 180.04 is a new single-game
+high in the verified archive, overtaking his 173.96 in 2025 Week 7. His 101.88 margin is
+second-largest, below the existing 104.30 record; no false margin-record claim.
+Independent Python legal-lineup enumeration agrees with all ten runtime autopsies.
+Week 12 left 164.88 points; Harry has the sole decision loss, optimal 106.52 versus 95.60.
+Week 12 mean 113.45, high 180.04, low 78.16, closest margin 11.62. Gibbs 45.70 leads starters.
+Week 12 grading uses original frozen forecasts: ME 3–2 / Yahoo 3–2; season 31–29 / 33–27.
+
+All five final Phase 3 ME/Yahoo forecasts, Power and odds agree with the staged copy.
+Featured game is the two 9–3 leaders MCFISH vs SFPAL; Tom’s Week 4 win was 108.72–108.30.
+All five H2H histories agree with the verified archive. Tommy’s 4–2 full series
+against Patrick is explicitly distinguished from its 3–2 regular-season component.
+Only Tom, Danny and Matt F. are called clinched; no rounded model 0/100% becomes a certificate.
+
+Wednesday lineup context stays explicit: Shrader and Warren in occupied starting
+slots on bye with null projections; Christopher DEF genuinely empty, both defenses
+benched; no hypothetical roster change is applied to locked scores. Current needs
+reference captured injury tags, own bench, available players and FAAB only.
+One Tom–Harry trade is described once; two team ledger receipts retained. New
+FAAB $28, remaining $550; 22 new team transaction records, 246 cumulative; 95 FA/5 waivers.
+No commissioner copy supplied or invented. Original League Desk note is attributed
+to the League Desk. No raw captures, account text or private URLs in editorial.
+
+Integration preserves prior weekly articles and original forecast fields via
+object spreads; earlier editorial packages and all prediction snapshots untouched.
+New assignments: week13Editorial, currentRosterNeeds, weekly 12 recap, weekly 13 preview.
+Detailed machine checks: work/editorial/editorial-validation.json.
+
+ROOT INTEGRATION AND INDEPENDENT FACTCHECK
+Independent factcheck passed13 groups, including51 player-score facts,5 finals,5 forecasts,H2H,records,legal lineups,awards,needs,clinches and trade receipts. Corrected Week4 chronology; no remaining factual errors.
+All ten current roster focuses render in the War Room and franchise command centers. Model-based needs now use the current locked snapshot, including source clinches and Harry/Owen mathematically unable to reach six wins. Numerical engine formulas are unchanged.
+Home,weekly hub,Week12 recap,Week13 preview,WarRoom and all10franchise functions render current content without placeholders. Weeks1–11 articles,the originalWeek12 preview,all13 forecasts,the current model and all factual state are preserved. Browser checks follow inPhase5.

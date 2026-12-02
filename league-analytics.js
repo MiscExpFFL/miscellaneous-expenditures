@@ -177,11 +177,46 @@
     return roster?.players?.some(p=>String(p.name).toLowerCase()===String(a.add).toLowerCase())?completed:fallback;
   }
 
+  // Week13+ structured trades receive one acquisition receipt per player. Older
+  // grouped receipts keep their published attribution; manager move counts still
+  // come from txEvents(), where each side of an exchange remains one event.
+  function receiptTradePlayers(tx,field){
+    if(isMakers||Number(tx.firstTargetWeek)<13||String(tx.type||'').toUpperCase()!=='TRADE'||!Array.isArray(tx[field]))return [];
+    const names=new Map();
+    for(const p of tx[field]){const name=typeof p?.name==='string'?p.name.trim():'';if(name&&!names.has(name.toLowerCase()))names.set(name.toLowerCase(),name)}
+    return [...names.values()];
+  }
+  function acquisitionEvents(events){
+    return events.filter(x=>x.add).flatMap(tx=>{
+      const names=receiptTradePlayers(tx,'added');
+      if(names.length<2)return [tx];
+      // A package's printed charge belongs to the transaction. Carry it once,
+      // on its first player receipt, so splitting a package cannot multiply FAAB.
+      return names.map((name,i)=>({...tx,add:name,faab:i===0?tx.faab:0,tradePackage:tx.add,tradePlayerReceipt:true}));
+    });
+  }
+  function receiptDropMatches(drop,add){
+    const names=receiptTradePlayers(drop,'dropped');
+    return names.length?names.some(name=>name.toLowerCase()===String(add.add).toLowerCase()):String(drop.drop).toLowerCase()===String(add.add).toLowerCase();
+  }
+  function acquisitionDropWeek(drop,add,snaps){
+    const fallback=Number(drop.firstTargetWeek)||1;
+    if(!receiptTradePlayers(drop,'dropped').length)return fallback;
+    const completed=Number(drop.firstCompletedWeek),clock=receiptClock(drop);
+    if(!clock||clock.captureDay!==3||completed<1||fallback!==completed+1)return fallback;
+    const targetTuesday=clock.captureDate-86400000;
+    if(clock.at<targetTuesday-7*86400000||clock.at>=targetTuesday)return fallback;
+    const snapshot=snaps.find(s=>s.capturedAt===drop.capturedAt&&Number(s.completedWeek)===completed),rows=completedRows(snapshot),sender=rows.find(r=>r.manager===drop.manager||r.team===drop.team),name=String(add.add).toLowerCase();
+    // Use completed-week ownership to date a trade exit. An absent player alone
+    // is insufficient: the same player must appear on another completed roster.
+    return sender&&!sender.players?.some(p=>String(p.name).toLowerCase()===name)&&rows.some(r=>r!==sender&&r.players?.some(p=>String(p.name).toLowerCase()===name))?completed:fallback;
+  }
+
   function acquisitionRows(){
-    const events=txEvents(),adds=events.filter(x=>x.add),drops=events.filter(x=>x.drop),snaps=completedSnapshots();
+    const events=txEvents(),adds=acquisitionEvents(events),drops=events.filter(x=>x.drop),snaps=completedSnapshots();
     return adds.map(a=>{
       const firstSeen=Number(a.firstTargetWeek)||1,timingAware=receiptTimingEnabled(a),start=acquisitionStartWeek(a,snaps),addClock=timingAware?receiptClock(a):null;
-      const laterDrop=drops.filter(d=>{if(d.manager!==a.manager||String(d.drop).toLowerCase()!==String(a.add).toLowerCase()||Number(d.firstTargetWeek)<firstSeen)return false;const clock=timingAware?receiptClock(d):null;return !addClock||!clock||clock.at>addClock.at}).sort((x,y)=>{const xc=timingAware?receiptClock(x):null,yc=timingAware?receiptClock(y):null;return xc&&yc?xc.at-yc.at:x.firstTargetWeek-y.firstTargetWeek})[0];const stop=laterDrop?Number(laterDrop.firstTargetWeek):Infinity;
+      const laterDrop=drops.filter(d=>{if(d.manager!==a.manager||!receiptDropMatches(d,a)||Number(d.firstTargetWeek)<firstSeen)return false;const clock=timingAware?receiptClock(d):null;return !addClock||!clock||clock.at>addClock.at}).sort((x,y)=>{const xc=timingAware?receiptClock(x):null,yc=timingAware?receiptClock(y):null;return xc&&yc?xc.at-yc.at:x.firstTargetWeek-y.firstTargetWeek})[0];const stop=laterDrop?acquisitionDropWeek(laterDrop,a,snaps):Infinity;
       let impact=0,weeks=0,weekScores=[];
       for(const s of snaps){const w=Number(s.completedWeek);if(w<start||w>=stop)continue;const roster=completedRows(s).find(r=>r.manager===a.manager||r.team===a.team),p=roster?.players?.find(p=>String(p.name).toLowerCase()===String(a.add).toLowerCase()),pts=timingAware&&p?.points==null&&p?.recent==null?null:rosterPoint(p);if(pts!=null){impact+=pts;weeks++;weekScores.push({week:w,points:pts})}}
       return {...a,startWeek:start,dropWeek:Number.isFinite(stop)?stop:null,impact,weeksScored:weeks,weekScores,faab:num(a.faab)??0,...(start!==firstSeen?{timingBasis:'Transaction date and completed-week roster ownership'}:{})};

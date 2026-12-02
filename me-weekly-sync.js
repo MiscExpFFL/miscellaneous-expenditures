@@ -20,7 +20,7 @@ document.write('<script src="week5-completed.js?v=meffl-20261007-w5p2"></script>
 document.write('<script src="week5-yahoo-data.js?v=meffl-20261007-w5p2"></script>');
 document.write('<script src="week5-models.js?v=meffl-20261007-w5p5"></script>');
 document.write('<script src="week5-wednesday-editorial.js?v=meffl-20261007-w5p5"></script>');
-document.write('<script src="wednesday-site-refresh.js?v=meffl-20261007-w5p5"></script>');
+document.write('<script src="wednesday-site-refresh.js?v=meffl-20261202-w13p5"></script>');
 document.write('<script src="week6-core.js?v=meffl-20261014-w6p2"></script>');
 document.write('<script src="week6-transactions.js?v=meffl-20261014-w6p2"></script>');
 document.write('<script src="week6-available.js?v=meffl-20261014-w6p2"></script>');
@@ -77,3 +77,11 @@ document.write('<script src="week12-completed.js?v=meffl-20261125-w12p2"></scrip
 document.write('<script src="week12-yahoo-data.js?v=meffl-20261125-w12p2"></script>');
 document.write('<script src="week12-models.js?v=meffl-20261125-w12p3"></script>');
 document.write('<script src="week12-wednesday-editorial.js?v=meffl-20261125-w12p4"></script>');
+document.write('<script src="week13-core.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-transactions.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-available.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-rosters.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-completed.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-yahoo-data.js?v=meffl-20261202-w13p2"></script>');
+document.write('<script src="week13-models.js?v=meffl-20261202-w13p3"></script>');
+document.write('<script src="week13-wednesday-editorial.js?v=meffl-20261202-w13p4"></script>');

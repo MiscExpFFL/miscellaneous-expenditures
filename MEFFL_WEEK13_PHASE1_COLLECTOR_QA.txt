@@ -1,0 +1,70 @@
+MEFFL 2026 WEEK 13 — INDEPENDENT SOURCE AUDIT
+
+Status: PASS_WITH_DOCUMENTED_SOURCE_NORMALIZATION. 91 checks; 0 failures.
+Source: MEFFL_2026_W13_WEDNESDAY.json, captured 2026-12-02T16:03:04.960Z; source SHA256 f1840c5ad60829ec8ee4118d73aaffc36f11dfe8ad6a4a7e9a2f1198767e1248.
+The supplied export remains unchanged. Proposed normalized data excludes raw captures, account text, and URLs.
+
+SOURCE-BACKED REPAIRS AND LIMITS
+1. Restore J.K. Dobbins (DEN RB, FA, vs MIA, projection 2.94, bye 10, GP 1, preseason rank 122, current projected-table rank 262, rostered 44%). Exact source: captures[6].rows[249] and repeated captures[7].rows[249]. This yields 100 available players; 95 FA and five on waivers.
+2. Restore ranks 1/2/3 and explicit playoff clinches for Tom, Danny and Matt F. from raw *1/*2/*3 and the saved clinch legend. Raw source pointers: captures[0].rows[246:249], legend rows[256].
+3. All ten current projected team totals reconcile. Christopher has eight occupied starters and an explicitly empty DEF; Tommy has Spencer Shrader on bye, Patrick has Tyler Warren on bye. Preserve these conditions and all null bye projections. Do not insert replacement lineups.
+4. Preserve FA versus W availability and printed waiver dates. Clear inferred seasonRank fields; the table is current-week projected ranks.
+5. RB s=25 repeats s=0. Transaction coverage is the visible export, not certified entire history. Postgame projections must not overwrite earlier prediction locks.
+
+RECONCILIATION
+All 90 completed starter scores sum exactly to the ten Week12 finals. All ten records/PF/PA roll forward from the prior snapshot. Aggregate PF=PA=13,150.04; wins=losses=60.
+26 distinct visible transaction records; 22 new and 4 overlaps with Week12. Two mirrored trade rows represent one Tom–Harry trade.
+Remaining FAAB is $550, down $28: Tommy $7; Harry $2; Owen $2; Matty B. $7; Christopher $10. All ten balances reconcile.
+Completed lineups: 157 players, 90 starters. Current rosters: 158 players, 89 occupied starters, 87 numeric starter projections, two BYE null starters, one empty slot.
+
+WEEK12 FINALS
+Christopher 95.60 — Harry 83.02; margin 12.58
+Tommy 106.94 — Matt F. 143.74; margin 36.80
+Tom 180.04 — Patrick 78.16; margin 101.88
+Andrew 90.10 — Danny 137.84; margin 47.74
+Owen 115.32 — Matty B. 103.70; margin 11.62
+
+WEEK13 FIXTURES / CAPTURED YAHOO PROJECTIONS
+Harry 107.97 — Matt F. 103.85
+Tommy 99.37 — Patrick 83.44
+Christopher 78.67 — Owen 91.55
+Danny 113.15 — Tom 130.30
+Andrew 107.17 — Matty B. 97.60
+
+STANDINGS
+1. Tom: 9-3-0, PF 1516.84, PA 1160.06, W-1, FAAB $70; CLINCHED PLAYOFFS
+2. Danny: 9-3-0, PF 1461.90, PA 1262.48, W-2, FAAB $93; CLINCHED PLAYOFFS
+3. Matt F.: 8-4-0, PF 1403.60, PA 1316.52, W-5, FAAB $12; CLINCHED PLAYOFFS
+4. Tommy: 7-5-0, PF 1369.74, PA 1247.26, L-1, FAAB $62
+5. Patrick: 6-6-0, PF 1295.60, PA 1398.44, L-2, FAAB $93
+6. Matty B.: 6-6-0, PF 1267.86, PA 1315.46, L-1, FAAB $43
+7. Christopher: 5-7-0, PF 1210.02, PA 1289.06, W-1, FAAB $50
+8. Andrew: 4-8-0, PF 1163.48, PA 1391.52, L-1, FAAB $68
+9. Harry: 3-9-0, PF 1267.28, PA 1382.02, L-5, FAAB $43
+10. Owen: 3-9-0, PF 1193.72, PA 1387.22, W-1, FAAB $16
+
+TRADE: ONE EXCHANGE
+Tom receives Chase Brown, Drake London; sends Quinshon Judkins, Trevor Lawrence.
+Harry receives Quinshon Judkins, Trevor Lawrence; sends Chase Brown, Drake London.
+
+WEEK12 CONTRIBUTOR FACTS
+Tom 180.04: DeVonta Smith 37.50; Bucky Irving 28.70; Blake Corum 27.50. Bench: Jalen Coker 25.20; Drake London 13.80.
+Matt F. 143.74: Chuba Hubbard 42.00; Javonte Williams 31.80; C.J. Stroud 24.54. Bench: Rome Odunze 23.70; Carnell Tate 18.10.
+Danny 137.84: Dak Prescott 26.54; D'Andre Swift 25.70; CeeDee Lamb 16.90. Bench: Rhamondre Stevenson 40.00; KC Concepcion Jr. 8.80.
+Owen 115.32: Jonathan Taylor 31.40; Jared Goff 16.82; T.J. Hockenson 15.80. Bench: Fernando Mendoza 11.96; Josh Cameron 8.30.
+Tommy 106.94: Jahmyr Gibbs 45.70; Kyren Williams 14.50; George Kittle 12.50. Bench: Emeka Egbuka 16.90; Kyle Monangai 15.40.
+Matty B. 103.70: Zay Flowers 19.50; Omarion Hampton 18.90; Emmett Johnson 17.60. Bench: Jordan Love 10.62; Dalton Kincaid 2.30.
+Christopher 95.60: Caleb Williams 25.30; Deebo Samuel Sr. 13.90; Jordan Mason 13.00. Bench: DK Metcalf 11.10; Keenan Allen 2.30.
+Andrew 90.10: Bijan Robinson 25.30; Amon-Ra St. Brown 18.10; 49ers 14.00. Bench: Bryce Young 20.16; Aaron Jones Sr. 12.50.
+Harry 83.02: Vikings 18.00; Trevor Lawrence 16.42; Chris Olave 16.40. Bench: Cam Ward 24.42; Deshaun Watson 17.40.
+Patrick 78.16: James Cook III 19.00; Ka'imi Fairbairn 14.00; Stefon Diggs 10.10. Bench: Jameson Williams 11.00; Rams 11.00.
+
+
+ROOT PRESERVATION CHECKPOINT
+Baseline main: 717901d107588cfc46032f05ab7277a256c86869.
+Release branch: week13-update-2026-12-02.
+Backup branch: backup-pre-week13-2026-12-02.
+Only automated Purdy market data changed since the completed Week 12 release.
+All 55 prior finals, 241 historical games, 12 locked predictions, 224 transactions and existing articles retained.
+Raw source unchanged; current projections never become actual results.
+No runtime changes or production publication in Phase 1.

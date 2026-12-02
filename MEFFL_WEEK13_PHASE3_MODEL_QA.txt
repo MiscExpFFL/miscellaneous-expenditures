@@ -1,0 +1,87 @@
+MEFFL WEEK 13 — PHASE 3 MODEL AUDIT
+
+PASS: model candidate, forecast lock, prediction grading and analytics preservation.
+This receipt records the validated source candidate; publication is a later phase.
+
+REPRODUCTION AND INDEPENDENT SIMULATION
+The prior Week 12 snapshot was reproduced exactly: all 70 probability/seed fields,
+10 public Power values and component groups, five forecast rows, 10 stock rows,
+and the full prediction-grade object. Original preseason inputs retain full precision.
+
+Week 13 uses 60 actual completed games and 10 remaining real scheduled games in
+Weeks 13–14. Two fresh runs of the existing engine each use 30,000 trials and seed
+20260901; their results agree. A separately implemented numeric-array simulation,
+with independent strength calculations and no engine calls, agrees on all 70
+current probability/seed fields. No synthetic final results were used.
+
+Public Power remains 25% original preseason baseline, 20% record, 20% season PF,
+20% captured current Yahoo projection and 15% most recent completed-week score.
+Forecast midpoint/spread and stock weights are unchanged. Stock recent form uses
+actual Weeks 10–12. Remaining SOS uses the current public Power ranks and each
+team's two actual remaining opponents.
+
+Probability totals after display rounding: playoffs 600.1, byes 200.0, title 100.0,
+press 100.0 percentage points. The 0.1-point playoff rounding excess is expected.
+Tom, Danny and Matt F. have source-backed Yahoo playoff clinches. Tommy's rounded
+100.0% estimate is not labeled a clinch. Andrew's rounded 0.0% is not an elimination
+certificate. Harry and Owen cannot reach the current sixth-place six-win total:
+three wins plus two remaining games allows a maximum of five wins.
+
+CURRENT SNAPSHOT AND FORECAST LOCK
+Source capture: 2026-12-02T16:03:04.960Z.
+Current model week 13; completed week 12. The pending-model marker clears and the
+Week 13 model lock becomes active while the Week 12 model lock is disabled.
+All five ME and Yahoo forecasts are locked; all twelve prior locks remain deeply
+unchanged. Current actual scores remain absent/null. The source collector's false
+validation is retained separately from verified normalized validation.
+
+The forecast uses the recorded Wednesday lineup: Christopher's DEF slot is empty;
+Tommy's Spencer Shrader and Patrick's Tyler Warren are in starting slots on bye
+with null projections. No replacement players or points were invented. The model
+may therefore move differently from a forecast using hypothetical filled lineups.
+
+ME FORECASTS
+SVDBaller 106.79 — The Great Communicator 104.11; pick SVDBaller.
+Wheat Hill Slow Blows 100.48 — The Breeder 84.31; pick Wheat Hill Slow Blows.
+Rise of the Pleasure Machines 81.22 — Jelq Me Jeantly 92.24; pick Jelq Me Jeantly.
+MCFISH 111.19 — SFPAL Junior 49ers 128.17; pick SFPAL Junior 49ers.
+Bogota Booger Boys 106.45 — Premature Ejleculators 98.11; pick Bogota Booger Boys.
+Yahoo agrees on all five winners.
+
+POWER AND STOCK
+Power: Tom 85.75, Tommy 72.65, Matt F. 72.34, Danny 71.73, Harry 63.00,
+Matty B. 62.70, Christopher 60.79, Andrew 60.25, Patrick 55.97, Owen 55.55.
+Stock: Tom 86.78, Danny 75.52, Matt F. 66.67, Tommy 63.94, Matty B. 51.43,
+Patrick 43.56, Christopher 33.22, Andrew 24.19, Harry 23.90, Owen 21.67.
+All public Power/Odds/SOS and stock accessors match the saved calculation.
+
+PREDICTION GRADING
+The original frozen Week 12 forecasts are graded against official finals, without
+substituting the projections captured after the games.
+Week 12: ME 3–2, Yahoo 3–2. Score MAE: ME 18.97, Yahoo 18.59. Margin MAE:
+ME 35.59, Yahoo 35.20.
+Season through 60 games: ME 31–29, Yahoo 33–27. Score MAE: ME 16.18, Yahoo
+16.35. Margin MAE: ME 25.86, Yahoo 25.92. Five Week 13 games remain pending.
+
+ANALYTICS AND HISTORY
+120 validated lineup receipts, including all ten Week 12 teams. All 110 prior
+lineup receipts remain deeply unchanged. Harry's lineup is the only new decision
+loss; cumulative decision losses rise from 13 to 14.
+All 199 existing acquisition rows preserve their scored-week receipts through
+Week 11. The established date/roster timing rule attributes current captured
+pre-Week-12 acquisitions to their actual eligible scoring week; newly added
+Week 13 players receive no Week 13 actual points.
+
+The 60 current finals, 241 historical games, 12 factual import snapshots and all
+weekly articles through Week 11 remain unchanged by the model module. Total
+combined game receipts: 301. The existing formulas and historical modules are
+unchanged.
+
+INTEGRATION
+JavaScript syntax passes. The model was tested both after engine creation and in
+the actual browser script order before engine creation. Both paths expose the
+same current Power, Odds, remaining SOS and stock state with no runtime warnings.
+Detailed calculations and preservation receipts are saved in the Week 13 QA work.
+
+ROOT INTEGRATION CHECK
+Integrated public model matches the independently calculated snapshot:70 odds fields,10 Power values,10 stock prices and five forecasts. All12 prior locks and all factual/lineup/acquisition state remain unchanged. Independent60-game winner grading agrees atME31–29/Yahoo33–27. Current acquisition receipts221 after the validated Phase2 multi-player trade fix.
