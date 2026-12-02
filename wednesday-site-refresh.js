@@ -43,6 +43,23 @@ function records(E){
   if(cw&&(!pw||cw[1].mw>pw[1].mw))changes.push('NEW RECORD: '+cw[0]+' W'+cw[1].mw+' is the longest regular-season win streak.');
   if(cl&&(!pl||cl[1].ml>pl[1].ml))changes.push('NEW RECORD: '+cl[0]+' L'+cl[1].ml+' is the longest regular-season losing streak.');
   const rec=g=>{const a=Number(g.scoreA),b=Number(g.scoreB);return a>=b?g.managerA+' '+a.toFixed(2)+'–'+b.toFixed(2)+' '+g.managerB:g.managerB+' '+b.toFixed(2)+'–'+a.toFixed(2)+' '+g.managerA};
+  const earlier=all.filter(g=>!(Number(g.year)===2026&&Number(g.week)===done()));
+  if(earlier.length){
+    const oldScores=earlier.flatMap(g=>[Number(g.scoreA),Number(g.scoreB)]),oldHigh=Math.max(...oldScores),oldLow=Math.min(...oldScores);
+    const oldMargins=earlier.map(g=>Math.abs(Number(g.scoreA)-Number(g.scoreB))),oldBig=Math.max(...oldMargins),oldClose=Math.min(...oldMargins);
+    const oldCombined=Math.max(...earlier.map(g=>Number(g.scoreA)+Number(g.scoreB))),combined=Number(comb.scoreA)+Number(comb.scoreB);
+    const equal=(a,b)=>Math.abs(a-b)<.005;
+    if(hi.s>oldHigh+.005)changes.push('NEW RECORD: '+hi.m+' scored '+hi.s.toFixed(2)+', passing the previous regular-season high of '+oldHigh.toFixed(2)+'.');
+    else if(equal(hi.s,oldHigh))changes.push('TIED RECORD: '+hi.m+' matched the regular-season high at '+hi.s.toFixed(2)+'.');
+    if(lo.s<oldLow-.005)changes.push('NEW RECORD: '+lo.m+' scored '+lo.s.toFixed(2)+', the lowest regular-season total.');
+    else if(equal(lo.s,oldLow))changes.push('TIED RECORD: '+lo.m+' matched the regular-season low at '+lo.s.toFixed(2)+'.');
+    if(big.m>oldBig+.005)changes.push('NEW RECORD: '+rec(big.g)+' produced the largest regular-season margin, '+big.m.toFixed(2)+'.');
+    else if(equal(big.m,oldBig))changes.push('TIED RECORD: '+rec(big.g)+' matched the largest regular-season margin, '+big.m.toFixed(2)+'.');
+    if(close.m<oldClose-.005)changes.push('NEW RECORD: '+rec(close.g)+' is the closest regular-season finish, '+close.m.toFixed(2)+'.');
+    else if(equal(close.m,oldClose))changes.push('TIED RECORD: '+rec(close.g)+' matched the closest regular-season margin, '+close.m.toFixed(2)+'.');
+    if(combined>oldCombined+.005)changes.push('NEW RECORD: '+rec(comb)+' combined for '+combined.toFixed(2)+', the highest regular-season total.');
+    else if(equal(combined,oldCombined))changes.push('TIED RECORD: '+rec(comb)+' matched the highest combined regular-season total, '+combined.toFixed(2)+'.');
+  }
   hero.insertAdjacentHTML('afterend','<section class="section alt" id="latest-record-audit"><div class="shell"><div class="section-head"><div><p class="eyebrow dark">WEEKLY RECORD AUDIT</p><h2>Week '+done()+' checked against the vault</h2></div><p class="section-intro">'+esc(changes.length?changes.join(' '):'No tracked all-time record changed this week.')+'</p></div><div class="grid3">'+card(hi.m+' · '+hi.s.toFixed(2),'Week '+done()+' high.','WEEKLY HIGH')+card(lo.m+' · '+lo.s.toFixed(2),'Week '+done()+' low.','WEEKLY LOW')+card(rec(big.g),'Margin '+big.m.toFixed(2)+'.','BIGGEST MARGIN')+card(rec(close.g),'Margin '+close.m.toFixed(2)+'.','CLOSEST FINISH')+card((Number(comb.scoreA)+Number(comb.scoreB)).toFixed(2)+' combined','Highest combined game of Week '+done()+'.','SHOOTOUT')+card((cw?.[0]||'—')+' W'+(cw?.[1].mw||0),(cl?.[0]||'—')+' L'+(cl?.[1].ml||0),'STREAK RECORDS')+'</div></div></section>');
 }
 function schedule(E){
