@@ -92,3 +92,4 @@ document.write('<script src="week14-rosters.js?v=meffl-20261209-w14p2"></script>
 document.write('<script src="week14-completed.js?v=meffl-20261209-w14p2"></script>');
 document.write('<script src="week14-yahoo-data.js?v=meffl-20261209-w14p2"></script>');
 document.write('<script src="week14-models.js?v=meffl-20261209-w14p3"></script>');
+document.write('<script src="week14-wednesday-editorial.js?v=meffl-20261209-w14p4"></script>');
