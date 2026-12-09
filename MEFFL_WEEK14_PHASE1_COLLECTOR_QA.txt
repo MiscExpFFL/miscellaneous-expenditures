@@ -1,0 +1,68 @@
+MEFFL 2026 WEEK 14 — INDEPENDENT SOURCE AUDIT
+
+Status: PASS_WITH_DOCUMENTED_SOURCE_NORMALIZATION. 1046 checks; 0 failures.
+Source: MEFFL_2026_W14_WEDNESDAY.json, captured 2026-12-09T09:31:37.097Z; SHA256 6c9b2cc01c3f9cb9a0d603d7fb9228fb1c9bd7ad68da4f76671399dbc2897e29.
+Original collector validation=false is preserved verbatim in provenance. The attachment is unchanged.
+Sanitized data excludes raw captures, account text and URLs.
+
+SOURCE-BACKED REPAIRS AND LIMITS
+1. Correct the Action-column offset on nine non-owner Yahoo roster pages. Their parsed points were bye weeks; parsed projected values were actual scores. Exact capture rows restore scores, projections, bye weeks, start percentages and rostered percentages. The owner team already aligned. All ten final totals, captured postgame projection totals and current projection totals now reconcile.
+   262 player records have repaired fields; each has an exact source pointer in normalized provenance.
+2. Restore J.K. Dobbins (JAX RB, FA, at PIT, projection 1.82, bye 7, GP* 1, preseason rank 122, current projected-table rank 316, rostered 37%). Exact source: captures[6].rows[255], repeated captures[7].rows[255].
+3. Verify all ten ranks. Danny, Tom, Matt F. and Tommy have explicit playoff-clinch asterisks; Tommy is newly clinched. Source: captures[0].rows[246:250], legend row[256].
+4. Preserve four real empty starting slots: Harry TE; Christopher DEF; Owen K; Tom K. Preserve two BYE null starters: Danny Dak Prescott (QB); Christopher Brandon Aubrey (K). No hypothetical lineup replacement is stored.
+5. Preserve 92 FA and 8 W availability records and printed waiver dates; clear inferred seasonRank. Current table ranks and GP* do not describe season-to-date performance.
+6. RB second page repeats first page. Visible transaction coverage is not certified historical completeness. Completed-game projections remain postgame captures and must not overwrite prediction locks.
+
+RECONCILIATION
+All 90 completed starter scores sum exactly to Week13 finals. All ten records, PF and PA roll forward from Week13 normalized snapshot. Aggregate PF=PA=14,141.14; wins=losses=65.
+25 distinct visible transaction records; 16 new and 9 overlaps with Week13. Newly visible spend $26; total remaining FAAB $524, down from $550. All ten balances reconcile.
+Spend since prior capture: Tommy $7; Christopher $10; Owen $9. Owen spending is $2 Dec 6 plus $3 and $4 Dec 9.
+Completed lineups: 158 players; 90 starters; 145 numeric player scores, with bye nulls preserved. Current rosters: 157 players; 86 occupied starters; 84 numeric starter projections; two BYE null starters; four empty slots.
+
+WEEK13 FINALS
+Harry 97.46 — Matt F. 99.32; margin 1.86
+Tommy 114.28 — Patrick 59.60; margin 54.68
+Christopher 128.92 — Owen 71.40; margin 57.52
+Danny 127.62 — Tom 100.44; margin 27.18
+Andrew 103.60 — Matty B. 88.46; margin 15.14
+
+WEEK14 FIXTURES / CAPTURED YAHOO PROJECTIONS
+Harry 99.76 — Owen 99.20
+Tommy 106.94 — Danny 83.66
+Andrew 103.37 — Christopher 79.51
+Matty B. 102.16 — Tom 111.47
+Patrick 100.97 — Matt F. 110.87
+
+STANDINGS
+1. Danny: 10-3-0, PF 1589.52, PA 1362.92, W-3, FAAB $93; CLINCHED PLAYOFFS
+2. Tom: 9-4-0, PF 1617.28, PA 1287.68, L-1, FAAB $70; CLINCHED PLAYOFFS
+3. Matt F.: 9-4-0, PF 1502.92, PA 1413.98, W-6, FAAB $12; CLINCHED PLAYOFFS
+4. Tommy: 8-5-0, PF 1484.02, PA 1306.86, W-1, FAAB $55; CLINCHED PLAYOFFS
+5. Matty B.: 6-7-0, PF 1356.32, PA 1419.06, L-2, FAAB $43
+6. Patrick: 6-7-0, PF 1355.20, PA 1512.72, L-3, FAAB $93
+7. Christopher: 6-7-0, PF 1338.94, PA 1360.46, W-2, FAAB $40
+8. Andrew: 5-8-0, PF 1267.08, PA 1479.98, W-1, FAAB $68
+9. Harry: 3-10-0, PF 1364.74, PA 1481.34, L-6, FAAB $43
+10. Owen: 3-10-0, PF 1265.12, PA 1516.14, L-1, FAAB $7
+
+WEEK13 CONTRIBUTOR FACTS
+Christopher 128.92: Brock Purdy 29.32; Saquon Barkley 23.30; Tetairoa McMillan 19.90. Bench: Caleb Williams 21.16; Texans 6.00.
+Danny 127.62: Justin Jefferson 34.40; CeeDee Lamb 18.40; Christian Watson 18.30. Bench: KC Concepcion Jr. 15.90; Mike Evans 7.40.
+Tommy 114.28: Josh Allen 22.68; Tyler Allgeier 21.30; Jahmyr Gibbs 21.00. Bench: George Kittle 13.30; Josh Downs 12.60.
+Andrew 103.60: Bryce Young 20.20; Jonah Coleman 15.80; Aaron Jones Sr. 15.80. Bench: Khalil Shakir 17.50; Matthew Stafford 10.24.
+Tom 100.44: Bucky Irving 19.30; Drake London 18.80; DeVonta Smith 14.00. Bench: Chase Brown 8.30; Samaje Perine 5.70.
+Matt F. 99.32: Carnell Tate 27.70; Isaiah Likely 15.20; C.J. Stroud 12.82. Bench: Rome Odunze 27.40; Josh Jacobs 9.20.
+Harry 97.46: Zach Charbonnet 25.50; Ja'Marr Chase 23.20; Trevor Lawrence 13.56. Bench: Cam Ward 26.10; Dylan Sampson 9.60.
+Matty B. 88.46: Jordan Love 24.76; Christian McCaffrey 22.30; Devaughn Vele 10.50. Bench: Dalton Kincaid 12.10; Alvin Kamara 1.00.
+Owen 71.40: Matthew Golden 22.60; Travis Etienne Jr. 12.90; Joe Milton 11.80. Bench: Jared Goff 15.32; RJ Harvey 15.10.
+Patrick 59.60: Patrick Mahomes 15.20; James Cook III 13.30; Lions 9.00. Bench: Kenneth Walker III 17.50; Ladd McConkey 14.20.
+
+PHASE 1 PRESERVATION CHECKPOINT
+Baseline main: 30464faa29c731f74ec28b06a5c62910cf7a7481.
+This independent subtask changes only data/week14-normalized.json and this QA report.
+No runtime data, articles, prediction locks, historical finals or site audience changed; no publication in Phase 1.
+Phase 1 data is ready for root independent validation before commit.
+
+ROOT INDEPENDENT VERIFICATION
+All 100 independent source checks pass: identity, unchanged matchup records, ten standings rollforwards, ten final-score sums, ten current-projection sums, no upcoming actual scores, unique 100-player pool and $524 FAAB. Original collector validation remains exact, including its scalar capture count; no raw capture payload is published. Baseline 60 finals, 241 historical games and 13 forecast locks saved for preservation. Phase 1 complete.
