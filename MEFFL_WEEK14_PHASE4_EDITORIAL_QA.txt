@@ -1,0 +1,91 @@
+MEFFL 2026 WEEK 14 — PHASE 4 EDITORIAL QA
+
+Status: PASS. Source, independent factcheck, editorial integration and preservation complete.
+Publication and full browser release checks remain later phases.
+
+DELIVERABLES
+Permanent Week 13 recap: “Danny Takes First, Harry Takes Receipts,” 850 words.
+Locked Week 14 preview: “Two Seats and Some Unfinished Lineups,” 1,059 words.
+Five completed-game breakdowns; five upcoming-game breakdowns; eight recap awards;
+eight preview awards; ten source-backed currentRosterNeeds entries.
+
+The featured Week 14 game is The Breeder vs The Great Communicator: playoff-bubble
+pressure meets Matt F.’s six-game winning streak and bye chase. This also matches
+the current highest game-importance score, 61. The Week 13 featured recap remains
+MCFISH vs SFPAL, the previously featured meeting of the two league leaders.
+
+SOURCE AND MODEL RECONCILIATION
+All five final cards and five ME/Yahoo forecast cards exactly match the normalized
+source and locked model. Player contributions, bench receipts, captured starting
+slots, bye weeks, injury tags and roster alternatives were checked against the
+current/completed player rows. Every new roster note belongs to the correct team.
+
+Week 13 mean: 99.11; high: Christopher 128.92; low: Patrick 59.60; largest margin:
+Christopher 57.52 over Owen; closest: Matt F. 1.86 over Harry. Jefferson’s 34.40
+is the highest starting-player score. Danny’s 127.62 equals his legal optimum.
+The ten independent legal-lineup autopsies leave 131.36 points; Harry is the sole
+new decision loss, with optimal 116.70 exceeding Matt’s actual 99.32.
+Original-lock prediction grading is ME 2–3 / Yahoo 2–3 for Week 13 and ME 33–32 /
+Yahoo 35–30 over 65 season games. No tracked all-time record changed.
+
+All five upcoming H2H histories were verified from the 306-game archive. Their
+latest meetings are Week 5. The Tom–Matty full series is explicitly distinguished
+from its regular-season component; Tommy–Patrick’s recap does the same. The new
+Christopher–Owen 57.52 margin is their series high, not an all-time league record.
+
+FINAL-WEEK SCENARIOS
+Only Danny, Tom, Matt F. and Tommy are called playoff-clinched, matching the four
+explicit Yahoo asterisks. No bubble team gets an unconditional “win and in” claim:
+all three 6–7 teams winning leaves two places decided by PF. All three losing
+creates a four-way 6–8 tie including Andrew. Andrew’s model 0.0% is not called
+mathematical elimination; he needs a win, help and a major PF swing.
+Danny’s win secures the No. 1 seed and a bye. His modeled 100.0% bye estimate is
+not called a clinch. Tommy’s modeled 0.0% bye estimate is not called elimination;
+the copy says he can improve seeding. Projected bracket places remain unofficial.
+
+CURRENT LINEUP AND TRANSACTION LIMITS
+The preview and team needs explicitly retain empty Harry TE, Christopher DEF,
+Owen K and Tom K slots. Danny’s Dak Prescott and Christopher’s Brandon Aubrey
+remain occupied starters on bye. Own-bench/free-agent options are described as
+choices to review; no hypothetical replacement points are credited to forecasts.
+The snapshot time is Wednesday December 9 at 1:31 a.m. Pacific. Injury tags and
+projections are labeled as captured status, not live updates.
+
+The transaction paragraph distinguishes eight December 9 claims costing $24 from
+16 newly imported records and $26 spent since the previous capture. Owen’s $2
+December 6 RJ Harvey claim explains the difference. Cumulative ledger: 262;
+remaining FAAB: $524; available pool: 100, with 92 FA and eight waiver players.
+Independent prose review requested one precision correction: McPherson’s waiver
+date is described as “until December 12,” avoiding “through December 12.” Fixed.
+
+ATTRIBUTION AND PRESERVATION
+No commissioner copy was supplied or invented. The new original note is credited
+to the League Desk. No raw capture text, source URLs or account data appear.
+The completed Week 13 recap retains the weekly object and original forecast
+fields through spreads. The original Week 13 preview package remains intact in
+week13Editorial; all earlier articles, all 14 forecast locks, source/import
+snapshots, finals, model snapshots, history, lineup and acquisition receipts are
+unchanged. The new module changes only current editorial fields and roster needs.
+
+FOCUSED VALIDATION
+124 editor assertions passed, zero failures: factual/model/forecast preservation,
+all earlier weekly articles, original Week 13 preview fields, exact cards, ten
+roster focuses and populated Home/Week 13/Week 14/War Room render functions.
+The four render states have no NaN, undefined or object-string placeholders and
+no runtime warnings. Root separately passed 62 integration/preservation checks.
+These are VM/render-function checks, not a browser-layout claim.
+Evidence: work/phase4-editorial-verification.json and work/phase4-root-check.json.
+
+Changed by the editorial subtask only: week14-wednesday-editorial.js and this QA
+receipt. The loader, shared rendering code, historical files and hosting remain
+under root control; no publication was performed by this subtask.
+
+FINAL INDEPENDENT FACTCHECK
+425 assertions passed; zero failures. The full recap, preview, ten roster needs,
+all cards and awards were read against the source. Verified 64 named numerical
+player claims, every named status/slot/bye/availability claim, all ten H2H series
+rebuilt from the archive, finals, forecasts, autopsies, transactions, FAAB and
+conditional qualification wording. The McPherson date correction is verified.
+Candidate SHA256: 1ad82d477cffe412a2295bee79975044a0f18c65e48663b97e2803fbd9b50e4f.
+Independent evidence: work/phase4-independent-factcheck.json and .txt.
+No unresolved findings. Ready for root loader integration and Phase 4 save.

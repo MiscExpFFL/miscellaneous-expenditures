@@ -1,0 +1,133 @@
+MEFFL 2026 WEEK 14 — PHASE 5 INDEPENDENT STATIC/RUNTIME RELEASE GATE
+
+Status: PASS. 1,011 assertions; zero failures.
+Static/source/dependency checks: 518. Runtime/preservation/render checks: 493.
+Baseline: 30464faa29c731f74ec28b06a5c62910cf7a7481.
+Saved Phase 4: f2a9f2626116f23596658a8ba5426386e605ea8f.
+Release cache key: meffl-20261209-w14p5.
+No material release findings remain in this audit.
+
+SOURCE AND DEPENDENCIES
+All nine changed/new JavaScript files pass node syntax checking: the eight new
+Week 14 modules and me-weekly-sync.js. All 195 local HTML script/stylesheet
+references resolve. All static local navigation destinations also exist.
+
+All 22 changed data-driven HTML files differ from baseline only by the intended
+cache-token replacement. They contain 98 current release-token references.
+The shared Wednesday helper has the matching refreshed loader token.
+The loader contains 95 unique modules; all 87 prior module names, order and query
+values remain unchanged except the intentionally refreshed shared helper query.
+The eight new modules appear in order: core, transactions, available, rosters,
+completed, factual import, models, editorial. The runtime harness loads 102 files.
+
+PRESERVED SOURCE
+Of the 251 baseline tracked files, 228 are byte-identical. The only modified
+baseline files are the 22 HTML cache updates and the cumulative loader.
+All original weekly sources, numerical engines, analytics, rendering functions,
+styles, logos/branding, collector files, CNAME and Purdy assets/data/automation
+remain unchanged. New tracked files are exactly the eight Week 14 modules,
+normalized snapshot and four earlier phase receipts. This Phase 5 receipt is
+added after that inventory check.
+
+The normalized source retains original collector validation false in provenance,
+beside the independently reconciled normalized validation true. Raw captures,
+raw account/page text, Yahoo account URLs and credentials are absent from the
+new deployable data/modules. The original numeric capture count is harmless
+provenance; no raw capture array is published. The uploaded source SHA256 remains
+6c9b2cc01c3f9cb9a0d603d7fb9228fb1c9bd7ad68da4f76671399dbc2897e29.
+
+HISTORICAL AND ANALYTICS PRESERVATION
+The release preserves all 60 baseline season finals, 241 historical games,
+13 prior frozen forecast locks, 12 prior import snapshots, 120 prior lineup
+autopsies, and all 221 prior acquisition identities/timing fields. Every earlier
+acquisition score through Week 12 is unchanged; current Week 13 scoring and
+newly observed exits are allowed to extend those receipts.
+
+All permanent articles through Week 12 and earlier editorial packages through
+Week 13 are unchanged. Week 13 retains its original matchup/forecast/model fields
+while the new permanent recap is published. Its original preview remains in the
+unchanged week13Editorial package. Upcoming actual scores remain null.
+
+FINAL RUNTIME COUNTS
+65 completed 2026 games; 241 historical games; 306 combined game receipts.
+14 forecast locks: 65 graded matchups and five pending Week 14 matchups.
+13 import snapshots; 130 lineup autopsies; 234 acquisition player receipts.
+262 unique transaction records; 100 available players; $524 remaining FAAB.
+The source pool remains 92 free agents and eight waiver players.
+Week 14 is the active model; no runtime warnings are produced.
+
+RENDER-FUNCTION AND NAVIGATION GATE
+34 page states checked: 30 VM-rendered route states, Press Room's three actual
+content slots populated in a minimal DOM, and three authored static pages with
+their site script. This is not a browser, layout, responsive or visual audit.
+All states have populated content and no NaN, undefined or object-string
+placeholders. All 25 distinct local destinations found in rendered navigation
+exist. Every franchise page contains its exact current roster-focus text.
+
+Checked page states:
+Home; 2026 War Room; Predictions; Power; Odds; Analytics; Transactions; Waivers;
+Weekly Write-Ups; Schedule; H2H; Record Book; History; 2023, 2024 and 2025 seasons;
+Week 13 recap; Week 14 preview; Franchise directory; Draft; Trophies; Press Room;
+Keepers; Hall of Shame; and all ten manager franchise pages.
+Home/Weekly Write-Ups show the current headline. Week 13 renders the permanent
+recap; Week 14 renders the locked preview. Press Room includes the Week 14
+dispatch and forecast receipts. Current team needs remain visible for all ten
+franchises. All prior navigation and mirror source files remain intact.
+
+REUSED VERIFIED GATES
+The already-passed factual audit, independent model calculations, original-lock
+prediction grading, legal-lineup enumeration and independent editorial factcheck
+remain valid: their inputs and implementations are preserved. This gate does not
+rerun those large calculation suites without a new failure to resolve.
+
+The existing Phase 3 checks establish exact original-method model reproduction,
+30,000 seeded simulations, preserved locks and identical before/after-engine
+integration. The Phase 4 checks establish exact five-final/five-forecast cards,
+all roster and transaction claims, four source-confirmed playoff clinches, and
+conditional final-week qualification wording. Neither a rounded model 0/100%
+nor an empty/bye lineup slot is converted into an unsupported factual claim.
+
+EVIDENCE AND VERIFICATION BOUNDARY
+Detailed assertions: work/phase5/static-audit.json and
+work/phase5/runtime-audit.json. The frozen baseline runtime and file-hash manifest
+remain unchanged in work/baseline-runtime.json and baseline-file-sha256.json.
+
+This receipt covers code syntax, source preservation, dependencies, state,
+render functions, minimal DOM slots and local navigation. Root is separately
+performing actual browser preview QA. Publication and live-domain verification
+remain Phase 6 work; none is claimed or performed by this independent subtask.
+
+ROOT BROWSER PREVIEW RELEASE AUDIT
+
+PASS: all 34 actual desktop browser page states at 1,348 CSS-pixel document width.
+Every page is populated; no horizontal page overflow, broken images, NaN,
+undefined, object-string placeholders, or application-origin console warnings
+or errors occurred. A browser-extension metadata error was unrelated to site
+code and is not reported as an application error.
+
+Preview was staged from 264 tracked files with a SHA256 source manifest. The
+only later addition is this audit receipt, which does not change runtime assets.
+Page states: Home; 2026 War Room; Predictions; Power; Odds; Analytics; Moves;
+Waivers; Weekly Write-Ups; Schedule; H2H; Record Book; History; 2023/2024/2025;
+Week 13 recap; Week 14 preview; Franchises; Draft; Trophies; Press; Keepers;
+Hall of Shame; and all ten franchise pages.
+
+Rendered table-body rows: War Room 53; Predictions 93; Power 20; Odds 10;
+Analytics 285; Moves 10; Waivers 110; Weekly hub 15; H2H 367; Records 19;
+2023 19; 2024 21; 2025 21; Week 13 5; Week 14 5; Draft 30; Trophies 11;
+Keepers 35. Franchise rows: seven teams 16; Owen, Patrick and Danny 15.
+
+All ten franchises display the Week 13 result, Week 14 opponent/projection and
+exact current roster-focus text. Source-correct capture notices are visible for
+Harry TE, Christopher DEF/Aubrey bye, Tom K, Owen K and Danny Dak bye. The
+Record Book shows Week 13 high 128.92, low 59.60, margin 57.52, closest 1.86,
+combined high 228.06 and no new tracked all-time record.
+
+Actual navigation from a franchise to Weekly Write-Ups works. Home, Week 14
+preview and Record Book were visually inspected; existing layout and branding
+remain intact. The preview article shows the 1:31 a.m. Pacific capture boundary
+and all five frozen forecasts. All checks used the supported cloud browser.
+
+This is desktop browser verification. No mobile viewport/device API was exposed;
+a separate mobile-device rendering test is not claimed. Publication and live
+domain verification follow in Phase 6. Phase 5 complete.

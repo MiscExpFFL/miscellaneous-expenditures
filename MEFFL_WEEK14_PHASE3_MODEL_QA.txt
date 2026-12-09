@@ -1,0 +1,107 @@
+MEFFL WEEK 14 — PHASE 3 MODEL AUDIT
+
+Status: PASS. Candidate ready for root loader integration and checkpoint.
+382 focused runtime/preservation assertions passed with no warnings.
+A separate independent numerical audit passed 196 assertions with zero failures.
+No browser/layout or publication claim is made in this phase.
+
+MODEL REPRODUCTION
+The prior Week13 snapshot was reproduced exactly before calculating Week14:
+all70 probability/seed fields,10 public Power values/component groups/movements,
+10 stock rows,five forecasts,and the full prediction-grade object.
+Original season-2026 preseason ranks/projected wins retain floating precision;
+stock uses the separate,original LEAGUE_DATA draft ranks.
+
+Week14 uses65 actual completed games and exactly five real scheduled remaining
+Week14 games. Two fresh engine instances agree at30,000 trials and seed20260901.
+An independently implemented numeric-index-array simulation,without calling the
+engine for its expected values,agrees with all70 current probability/seed fields
+and all70 prior Week13 fields. No synthetic completed games were introduced.
+
+The public Power blend remains25% original preseason,20% record,20% season PF,
+20% captured current Yahoo projection,and15% latest actual weekly score.
+Forecast midpoint/spread and stock weights remain unchanged. Stock recent form
+uses actual Weeks11–13. Remaining SOS is each team's actual final opponent's
+current public Power rank. Numerical engine source is unchanged.
+
+PROBABILITY BOUNDARIES
+Displayed probability sums: playoffs600.0,byes200.0,title100.1,press100.1 percentage
+points; the two0.1-point excesses are ordinary row-rounding effects.
+Yahoo explicitly marks Danny,Tom,Matt F.,and Tommy as playoff-clinched. These are
+the only reported clinches. Danny's100.0% simulated bye is not a confirmed bye;
+his need text says a win secures the No.1 seed and a first-round bye. Andrew's
+0.0% playoff estimate is not called elimination: he can still reach six wins.
+Harry/Owen cannot reach the six-win cut even with a final win. Bubble teams do
+not receive obsolete advice to chase a bye.
+
+SOURCE AND LINEUP SNAPSHOT
+Capture2026-12-09T09:31:37.097Z. Original collector validation remains false in
+provenance beside passing source-backed normalized validation.
+The lock retains Harry's emptyTE,Christopher's emptyDEF and bye-week kicker
+Brandon Aubrey,Owen's emptyK,Tom's emptyK,and Danny's bye-week QB Dak Prescott.
+All four empty slots and two occupied starter bye nulls remain unchanged.
+No replacement player,lineup,projection,or actual score is invented.
+
+LOCKED WEEK14 FORECASTS
+SVDBaller100.37 — Jelq Me Jeantly98.65; Yahoo99.76–99.20; both pick SVDBaller.
+Wheat Hill Slow Blows106.69 — MCFISH84.81; Yahoo106.94–83.66; both pick Wheat Hill.
+Bogota Booger Boys102.83 — Rise of the Pleasure Machines81.72;
+Yahoo103.37–79.51; both pick Bogota.
+Premature Ejleculators101.14 — SFPAL Junior49ers111.09;
+Yahoo102.16–111.47; both pick SFPAL.
+The Breeder99.98 — The Great Communicator110.63;
+Yahoo100.97–110.87; both pick The Great Communicator.
+
+PUBLIC POWER
+Tommy81.91; Tom81.28; Matt F.76.46; Danny73.50; Christopher71.52;
+Harry68.53; Andrew68.25; Matty B.66.99; Patrick60.61; Owen57.51.
+
+ODDS
+Danny: playoffs100.0%,bye100.0%,title25.3%,press0.0%.
+Tom: playoffs100.0%,bye75.4%,title26.9%,press0.0%.
+Matt F.: playoffs100.0%,bye24.6%,title17.7%,press0.0%.
+Tommy: playoffs100.0%,bye0.0%,title15.9%,press0.0%.
+Matty B.: playoffs74.3%,bye0.0%,title5.4%,press5.6%.
+Patrick: playoffs57.6%,bye0.0%,title3.2%,press10.4%.
+Christopher: playoffs68.1%,bye0.0%,title5.7%,press6.1%.
+Andrew: playoffs0.0%,bye0.0%,title0.0%,press21.4%.
+Harry: playoffs0.0%,bye0.0%,title0.0%,press25.4%.
+Owen: playoffs0.0%,bye0.0%,title0.0%,press31.2%.
+
+STOCK
+Danny85.56; Tom83.59; Matt F.72.96; Tommy70.46; Christopher50.93;
+Matty B.45.53; Patrick33.23; Andrew29.92; Harry25.56; Owen22.25.
+Public stock accessors independently calculate the same rounded prices/signals.
+
+PREDICTION GRADING
+Week13 original frozen predictions: ME2–3,Yahoo2–3. ME scoreMAE17.78 and margin
+MAE32.51; Yahoo scoreMAE18.12 and marginMAE33.01.
+Season through65 actual games: ME33–32,Yahoo35–30. ME scoreMAE16.30/margin26.37;
+Yahoo scoreMAE16.48/margin26.47. Five Week14 matchups remain pending.
+Postgame Yahoo projections in the new export do not replace the prior locks.
+
+PRESERVATION AND INTEGRATION
+All13 prior forecast locks,65 actual finals,241 historical games,13 import
+snapshots,130 lineup autopsies,234 acquisition receipts,and262 transaction rows
+remain unchanged by this model module. All earlier model/editorial packages,
+current roster fields,FAAB/available pool,weekly articles throughWeek12,and all
+20 original Week13 preview/data fields are preserved. Week13 retains FINAL
+status from the factual closeout; Phase4 will supply its permanent recap.
+The current lock count becomes14; modelPendingWeek clears. Week13 active-model
+flag is false and Week14 flag is true.
+
+Candidate was tested both after engine creation and in the actual script order
+before engine creation. Full season state,public Power/Odds/stock,and prediction
+grading agree between both paths. Reexecuting the model leaves full current
+season state identical. JavaScript syntax passes; no runtime warnings.
+
+Root independently verified all10 legal-lineup autopsies,total131.36 points left,
+Harry's sole new decision loss,and all65-game prediction grades. No analytics
+algorithm or historical attribution was changed.
+
+Detailed scratch evidence: work/phase3/week14-model-snapshot.json,
+work/phase3/model-inputs.json,work/phase3/phase3-runtime-verification.json,
+work/phase3-independent-report.txt,and work/phase3-independent-audit.json.
+
+ROOT INTEGRATION CHECK
+Actual loader order exposes the exact independently verified Week 14 snapshot, clears the pending marker and preserves all 13 prior locks. Five current forecasts are pending; original 65-game grading is ME 33–32 / Yahoo 35–30. Independent Python legal-lineup enumeration matches all ten Week 13 autopsies: 131.36 points left, Harry the only decision loss. All-play totals independently recalculated through 13 weeks. Phase 3 complete.
