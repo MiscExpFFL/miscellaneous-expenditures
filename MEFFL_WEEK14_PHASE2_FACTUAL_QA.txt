@@ -10,6 +10,6 @@ Runtime now contains 65 current-year finals, 306 combined games, 262 unique tran
 All ten records/PF/PA and source-confirmed clinches match normalization. Tommy is newly clinched; Danny/Tom/Matt F. prior clinches persist. Original false collector validation remains visible in provenance alongside passing normalized reconciliation.
 Reexecuted week14-yahoo-data.js: the complete factual SEASON_2026 state, import snapshots, history, lineup autopsies and acquisition receipts remain identical. No runtime warnings.
 The prior Week13 model and all 13 forecast locks stay active and unchanged until Phase3; modelPendingWeek=14.
-Loader contains 100 unique modules with all 94 prior modules preserved in their original order.
+The runtime harness loads 100 unique files with all 94 prior files preserved in order. The cumulative loader itself contains 93 unique modules, up from 87.
 
 No open factual audit findings. No production publication in Phase2.
