@@ -1,0 +1,15 @@
+MEFFL WEEK14 — INDEPENDENT PHASE2 FACTUAL AUDIT
+
+Status: PASS
+10513 assertions; 0 failures.
+
+Every normalized player field is preserved for all 157 current roster players and all 158 completed lineup players. Four genuinely empty starting slots and two occupied starter BYE nulls remain explicit; no fabricated player or replacement lineup is introduced. Upcoming actual points remain null.
+All 10 standings rows, five Week13 finals, five Week14 projected matchups, 25 captured transactions, 10 FAAB balances, and every normalized field for all 100 available players match exactly. Actual/projected-table rank and explicit projectionRank are both preserved; seasonRank stays null.
+All 60 prior finals, 241 historical games, 13 locked predictions, 12 prior import snapshots, prior weekly articles and editorial/model records, 120 lineup autopsies, and all 221 acquisition identity/timing receipts remain intact. Acquisition scoring through Week12 is unchanged.
+Runtime now contains 65 current-year finals, 306 combined games, 262 unique transactions (16 new), 130 lineup autopsies, 234 acquisition receipts, and 13 import snapshots. Available100=92FA+8W; FAAB$524.
+All ten records/PF/PA and source-confirmed clinches match normalization. Tommy is newly clinched; Danny/Tom/Matt F. prior clinches persist. Original false collector validation remains visible in provenance alongside passing normalized reconciliation.
+Reexecuted week14-yahoo-data.js: the complete factual SEASON_2026 state, import snapshots, history, lineup autopsies and acquisition receipts remain identical. No runtime warnings.
+The prior Week13 model and all 13 forecast locks stay active and unchanged until Phase3; modelPendingWeek=14.
+Loader contains 100 unique modules with all 94 prior modules preserved in their original order.
+
+No open factual audit findings. No production publication in Phase2.

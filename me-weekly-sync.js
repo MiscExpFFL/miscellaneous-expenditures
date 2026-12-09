@@ -85,3 +85,9 @@ document.write('<script src="week13-completed.js?v=meffl-20261202-w13p2"></scrip
 document.write('<script src="week13-yahoo-data.js?v=meffl-20261202-w13p2"></script>');
 document.write('<script src="week13-models.js?v=meffl-20261202-w13p3"></script>');
 document.write('<script src="week13-wednesday-editorial.js?v=meffl-20261202-w13p4"></script>');
+document.write('<script src="week14-core.js?v=meffl-20261209-w14p2"></script>');
+document.write('<script src="week14-transactions.js?v=meffl-20261209-w14p2"></script>');
+document.write('<script src="week14-available.js?v=meffl-20261209-w14p2"></script>');
+document.write('<script src="week14-rosters.js?v=meffl-20261209-w14p2"></script>');
+document.write('<script src="week14-completed.js?v=meffl-20261209-w14p2"></script>');
+document.write('<script src="week14-yahoo-data.js?v=meffl-20261209-w14p2"></script>');
