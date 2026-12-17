@@ -100,3 +100,4 @@ document.write('<script src="week15-rosters.js?v=meffl-20261216-w15p2"></script>
 document.write('<script src="week15-completed.js?v=meffl-20261216-w15p2"></script>');
 document.write('<script src="week15-yahoo-data.js?v=meffl-20261216-w15p2"></script>');
 document.write('<script src="week15-models.js?v=meffl-20261216-w15p3"></script>');
+document.write('<script src="week15-wednesday-editorial.js?v=meffl-20261216-w15p4"></script>');
