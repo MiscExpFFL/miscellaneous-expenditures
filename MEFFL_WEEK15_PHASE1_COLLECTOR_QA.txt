@@ -1,0 +1,29 @@
+MIS.EXP  |  WEEK 15  |  SOURCE AUDIT  |  DECEMBER 16, 2026
+Passed after reconciliation. 3,091 source-row checks and a separate standings, transaction, starter-total and availability review.
+MEFFL_2026_W15_WEDNESDAY.json  ·  2026-12-17T06:59:38.373Z
+SHA-256 e3905b49151f1a6a8dc5af191a1887324e809a8d1dfafcd6490975272856edcf
+Base fc38f38081d8b8fa0dede6ae1deac4c29fdef556
+
+Yahoo matchup cards 1 / rows 238–242 and 2 / rows 238–245 confirm records, seeds, finals and playoff schedule. Six byes.
+274 shifted roster lines corrected from captures 12–31. All 30 team totals verified.
+J.K. Dobbins recovered from RB table 6 / row 251. Availability and waiver dates retained from source rows. GP* and projected-table ranks are week-specific.
+Regular season points, streaks and budgets calculated from Dec 9 standings, five finals and new claims.
+Yahoo playoff standings omitted waiver order. Last verified Dec 9 order retained, identical each week from Week 10 through Week 14.
+Transactions cover visible rows only. Postgame projections are separate from frozen forecasts.
+The original validation report is retained separately from the normalized checks. Raw account text, captures and source URLs are excluded.
+Week 14 had 158 rostered players and 90 scored starters. Week 15 has 156 rostered players and all 90 starter projections.
+Two games, six byes. Only seeds 1 and 2 receive championship byes. Seeds 7–10 are idle before consolation play.
+The pool includes 95 free agents and five players on waivers. The 25 displayed transactions include four overlaps. New spend was $18 by Matty B., $5 by Danny and $2 by Owen. $499 remains.
+League PF = PA = 15,261.10. 70 wins, 70 losses.
+
+FINAL REGULAR SEASON  |  PF / PA  |  FAAB  |  WEEK 15
+ 1  Tom          10-4-0   1742.06 / 1386.56   W-1   $70   Bye
+ 2  Danny        10-4-0   1660.76 / 1481.76   L-1   $88   Bye
+ 3  Matt F.      10-4-0   1635.98 / 1534.30   W-7   $12   Premature Ejleculators
+ 4  Tommy        9-5-0   1602.86 / 1378.10   W-2   $55   The Breeder
+ 5  Patrick      6-8-0   1475.52 / 1645.78   L-4   $93   Wheat Hill Slow Blows
+ 6  Matty B.     6-8-0   1455.20 / 1543.84   L-3   $25   The Great Communicator
+ 7  Christopher  6-8-0   1422.12 / 1480.44   L-1   $40   Bye
+ 8  Andrew       6-8-0   1387.06 / 1563.16   W-2   $68   Bye
+ 9  Harry        4-10-0   1496.68 / 1599.08   W-1   $43   Bye
+10  Owen         3-11-0   1382.86 / 1648.08   L-2   $5   Bye
