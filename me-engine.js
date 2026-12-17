@@ -98,6 +98,12 @@
       const a=m.teamA||m.home,b=m.teamB||m.away,pa=num(m.projA??m.projectedA),pb=num(m.projB??m.projectedB);
       if(a&&pa>0)out[a]=pa;if(b&&pb>0)out[b]=pb;
     }
+    // A postseason bye has no game card. Keep the captured lineup in the
+    // strength calculation without adding a forecast or result for that team.
+    if(Number(Y.week)>14) for(const r of Y.liveRosters||[]){
+      const value=num(r.starterProjectedPoints);
+      if(Number(r.week)===Number(Y.week)&&out[r.team]==null&&value>0)out[r.team]=value;
+    }
     const vals=Object.values(out).filter(v=>v>0),hi=vals.length?Math.max(...vals):0;
     const normed={};for(const [t,v] of Object.entries(out))normed[t]=hi>0?clamp(v/hi,.65,1):0.7;
     return normed;

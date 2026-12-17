@@ -1,0 +1,24 @@
+MIS.EXP  |  WEEK 15  |  FORECAST LOCK
+The previous model was reproduced for Power, all 70 simulation fields, forecasts, market and grades before rollover. Independent simulation passed 200 comparisons across Weeks 14 and 15. All 14 prior prediction snapshots and earlier model receipts are intact. Replaying the lock leaves the full season state unchanged.
+
+The original preseason inputs, weights, fixed bracket and seed 20260901 are preserved. With no remaining regular-season games, 30,000 trials use the ten verified final seeds. The strength calculation uses current lineup projections for the six idle teams as well as the four playing. No bye creates a phantom matchup, grade or result.
+
+SEED / TITLE / PRESS
+1 Tom 32.0 / 0
+2 Danny 22.5 / 0
+3 Matt F. 16.4 / 0
+4 Tommy 17.4 / 0
+5 Patrick 5.2 / 0
+6 Matty B. 6.5 / 0
+7 Christopher 0 / 20.0
+8 Andrew 0 / 22.5
+9 Harry 0 / 23.4
+10 Owen 0 / 34.1
+Each simulation gives six berths, two championship byes, one title and one press appearance. All ten stock prices and signals match the public market.
+
+WEEK 15 LOCK
+Tommy vs Patrick     ME 111.75–109.22    Yahoo 111.29–110.31
+Matty B. vs Matt F.  ME 110.85–112.72    Yahoo 111.93–112.55
+
+Week 14 winner picks went 5–0 for both systems. Season totals are 38–32 ME and 40–30 Yahoo. Season mean absolute errors (team score / margin) are 16.24 / 25.52 ME and 16.40 / 25.58 Yahoo. Both upcoming games remain ungraded.
+Exhaustive legal lineup selection matches all 10 new autopsies. 106.90 points left, zero reversible losses. No postgame projection replaced a frozen pick.
