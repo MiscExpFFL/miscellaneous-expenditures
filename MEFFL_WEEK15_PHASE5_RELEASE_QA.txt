@@ -1,0 +1,17 @@
+MIS.EXP  |  WEEK 15  |  RELEASE CHECK
+Source and runtime checks passed. Browser and deployment results are tracked separately.
+Baseline fc38f38081d8b8fa0dede6ae1deac4c29fdef556
+Backup backup-pre-week15-2026-12-16
+Release branch week15-update-2026-12-16
+Cache key meffl-20261216-w15p5
+
+All 22 data-driven HTML entry points have the new cache key. All 195 local HTML script and stylesheet references resolve. The 103 cumulative modules are unique, with the original 95 retained in sequence. Changed scripts pass syntax checks. The rendered markup from the route functions and static pages covers 49 states including Weeks 1–17 and all ten managers. Internal file links resolve. The schedule shows 70 finals, 140 team results and two upcoming quarterfinals. Six idle teams have no new match or prediction.
+
+Corrections made for the playoffs
+• The Week 15 page and archive now expose the full article and forecast cards alongside the bracket. The weekly hub links to the permanent recap and postseason board.
+• The schedule, team files, race table, rivalry board, importance cards and War Room distinguish actual Week 15 games, championship byes and six total idle teams. Consolation pairings are projected for Week 16. The press conference goes to the ninth-place game loser.
+• Power and matchup calculations retain draft-day rank inputs. Bye-week rosters still contribute to strength. All 292 independent numerical comparisons and 176 editorial/preservation checks passed again.
+• The weekly record notice and recap reflect Tom’s 1,742.06 single-season scoring record. Owen’s rolling three-season move total is 207. Career leaderboards include six new postseason appearances. Team files show Yahoo player projections, two-decimal career totals and preseason labels.
+• The retained waiver priority carries its December 9 verification date. Captured statuses and budgets are distinct from projections.
+
+The browser could not connect to the local preview. These tests verify source and generated page content, not visual layout. Check the deployed domain separately. No raw Yahoo pages, signed-in URLs, settings or automated market files are included in the changes.

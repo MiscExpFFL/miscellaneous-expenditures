@@ -42,6 +42,22 @@ function allPlayLuck(){
 function storylineData(){
   const stories=[];const cw=completedWeek(),week=Math.max(1,Number(Y.week)||1),snap=Y.predictionSnapshots?.[String(week)];
   const add=(priority,kicker,title,body,tag='LIVE')=>stories.push({priority,kicker,title,body,tag});
+  if(week===15&&cw===14&&E.officialRegularSeason?.()&&snap?.matchups?.length===2){
+    const edition=Y.weekly[week],seeds=E.currentStandings(),odds=E.simulate();
+    const [first,second,,fourth,fifth,sixth,seventh]=seeds;
+    const title=odds.find(r=>r.team===first.team).title;
+    add(100,'FINAL SEEDS',`${first.manager} and ${second.manager} take the byes`,edition.standingsMovement,'PLAYOFFS');
+    add(99,'GAME OF THE WEEK',edition.gameOfWeek,edition.gotwCopy,'3 VS 6');
+    const other=snap.matchups.find(m=>pair(m.teamA,m.teamB)===pair(fourth.team,fifth.team));
+    if(other){
+      const winner=pickWinner(other.teamA,other.teamB,other.meA,other.meB);
+      const h=E.matchupHistory(fourth.team,fifth.team);
+      add(98,'QUARTERFINAL',`${fourth.team} vs ${fifth.team}`,`${h.previous}. This time ME favors ${winner} by ${Math.abs(other.meA-other.meB).toFixed(2)}. The winner gets ${first.manager} in the semifinal.`,'4 VS 5');
+    }
+    add(97,'POINTS TIEBREAKER',`${sixth.manager} takes the last spot`,`${sixth.manager} finished ${(sixth.pf-seventh.pf).toFixed(2)} points ahead of ${seventh.manager} for sixth. Top seed ${first.manager} leads the title odds at ${title.toFixed(1)}%.`,'THE CUT');
+    add(96,'TOILET WATCH','Four more teams sit out Week 15',edition.toiletWatch,'PRESS');
+    return stories;
+  }
   if(cw===0){
     const base=(D.storylines||[]);if(base[0])add(100,'DYNASTY WATCH',base[0][0],base[0][1],'PRESEASON');if(base[1])add(92,'PRESSURE INDEX',base[1][0],base[1][1],'PRESEASON');
   } else {
@@ -58,12 +74,20 @@ function storylinesHTML(compact=false){const rows=storylineData();if(!rows.lengt
 function mountStorylines(){const page=document.body.dataset.page;if(!['home','warroom'].includes(page))return;const html=section('Season Storylines','THE NARRATIVE ENGINE',storylinesHTML(page==='home'),'storylines-section');if(page==='home')insertAfter(document.querySelector('.hero'),html);else insertAfter(document.querySelector('.page-hero'),html)}
 
 // 2) RIVALRY CENTER
+function scheduledGames(){
+  const schedule=E.schedule2026?E.schedule2026():{};
+  const quarterfinals=Y.predictionSnapshots?.[15];
+  if(!schedule[15]?.length&&quarterfinals?.locked){
+    return {...schedule,15:quarterfinals.matchups.map(m=>[m.teamA,m.teamB])};
+  }
+  return schedule;
+}
 function rivalryRows(){
-  const managers=[...(currentManagers())],sched=E.schedule2026?E.schedule2026():{},rows=[];
-  for(let i=0;i<managers.length;i++)for(let j=i+1;j<managers.length;j++){const a=managers[i],b=managers[j],s=E.series?E.series(a,b):{w:0,l:0,total:0,postW:0,postL:0},ta=teamByManager(a),tb=teamByManager(b),h=E.matchupHistory?E.matchupHistory(ta,tb):{};const weeks=[];for(let w=1;w<=14;w++)for(const g of (sched[String(w)]||[]))if(pair(g[0],g[1])===pair(ta,tb))weeks.push(w);const diff=Math.abs((s.w||0)-(s.l||0)),post=(s.postW||0)+(s.postL||0),raw=(s.total||0)*7+Math.max(0,18-diff*5)+post*12+(weeks.length?8:0),label=post>=2||((s.total||0)>=7&&diff<=1)?'BLOOD FEUD':((s.total||0)>=6&&diff<=2)?'REAL RIVALRY':diff>=4?'OWNERSHIP':(s.total||0)>=4?'HISTORY':'FRESH BEEF';rows.push({a,b,ta,tb,...s,post,weeks,h,raw,label})}
+  const managers=[...(currentManagers())],sched=scheduledGames(),rows=[];
+  for(let i=0;i<managers.length;i++)for(let j=i+1;j<managers.length;j++){const a=managers[i],b=managers[j],s=E.series?E.series(a,b):{w:0,l:0,total:0,postW:0,postL:0},ta=teamByManager(a),tb=teamByManager(b),h=E.matchupHistory?E.matchupHistory(ta,tb):{};const weeks=[];for(let w=1;w<=Math.max(14,currentWeekNumber());w++)for(const g of (sched[String(w)]||[]))if(pair(g[0],g[1])===pair(ta,tb))weeks.push(w);const diff=Math.abs((s.w||0)-(s.l||0)),post=(s.postW||0)+(s.postL||0),raw=(s.total||0)*7+Math.max(0,18-diff*5)+post*12+(weeks.length?8:0),label=post>=2||((s.total||0)>=7&&diff<=1)?'BLOOD FEUD':((s.total||0)>=6&&diff<=2)?'REAL RIVALRY':diff>=4?'OWNERSHIP':(s.total||0)>=4?'HISTORY':'FRESH BEEF';rows.push({a,b,ta,tb,...s,post,weeks,h,raw,label})}
   const max=Math.max(1,...rows.map(r=>r.raw));for(const r of rows)r.index=Math.round(100*r.raw/max);return rows.sort((a,b)=>b.index-a.index||b.total-a.total);
 }
-function rivalryHTML(){const rows=rivalryRows(),top=rows.slice(0,6);return `<div class="rivalry-center-grid">${top.map((r,i)=>`<article class="rivalry-center-card"><div class="rivalry-rank">#${i+1} · ${esc(r.label)} · INDEX ${r.index}</div><h3>${esc(r.a)} <span>vs</span> ${esc(r.b)}</h3><div class="rivalry-score"><b>${r.w}–${r.l}</b><small>${r.total} total · ${r.post} postseason</small></div><p>${esc(r.h?.streak||'—')} · ${esc(r.h?.biggest||'No verified margin yet')}</p><p class="rivalry-next">${r.weeks.length?`2026 meetings: Week ${r.weeks.join(' & ')}`:'No 2026 regular-season meeting'}</p></article>`).join('')}</div><div class="table-wrap rivalry-index-table" tabindex="0"><table><thead><tr><th>#</th><th>Rivalry</th><th>Series</th><th>Post</th><th>Streak</th><th>2026</th><th>Index</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.a)} vs ${esc(r.b)}</b><div class="table-sub">${esc(r.label)}</div></td><td>${r.w}-${r.l}</td><td>${r.post}</td><td>${esc(r.h?.streak||'—')}</td><td>${r.weeks.length?'W'+r.weeks.join(', W'):'—'}</td><td><b>${r.index}</b></td></tr>`).join('')}</tbody></table></div>`}
+function rivalryHTML(){const rows=rivalryRows(),top=rows.slice(0,6);return `<div class="rivalry-center-grid">${top.map((r,i)=>`<article class="rivalry-center-card"><div class="rivalry-rank">#${i+1} · ${esc(r.label)} · INDEX ${r.index}</div><h3>${esc(r.a)} <span>vs</span> ${esc(r.b)}</h3><div class="rivalry-score"><b>${r.w}–${r.l}</b><small>${r.total} total · ${r.post} postseason</small></div><p>${esc(r.h?.streak||'—')} · ${esc(r.h?.biggest||'No verified margin yet')}</p><p class="rivalry-next">${r.weeks.length?`2026 schedule · ${r.weeks.map(w=>'W'+w).join(' / ')}`:'No 2026 regular-season meeting'}</p></article>`).join('')}</div><div class="table-wrap rivalry-index-table" tabindex="0"><table><thead><tr><th>#</th><th>Rivalry</th><th>Series</th><th>Post</th><th>Streak</th><th>2026</th><th>Index</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.a)} vs ${esc(r.b)}</b><div class="table-sub">${esc(r.label)}</div></td><td>${r.w}-${r.l}</td><td>${r.post}</td><td>${esc(r.h?.streak||'—')}</td><td>${r.weeks.length?'W'+r.weeks.join(', W'):'—'}</td><td><b>${r.index}</b></td></tr>`).join('')}</tbody></table></div>`}
 function mountRivalry(){if(document.body.dataset.page!=='h2h')return;insertAfter(document.querySelector('.page-hero'),section('Rivalry Center','THE BEEF INDEX',rivalryHTML(),'rivalry-center-section'))}
 
 // 3) DRAFT VALUE TRACKER
@@ -195,7 +219,7 @@ function mountRushmore(){if(document.body.dataset.page!=='franchise')return;cons
 
 
 // 8) GAME IMPORTANCE SCORE
-// One 0–100 leverage score for every 2026 regular-season matchup. The model reuses the
+// One 0–100 leverage score for every scheduled 2026 matchup. The model reuses the
 // cached 30,000-run playoff board plus standings, power, projections and verified H2H.
 function importanceLabel(score){return score>=80?'SEASON DEFINING':score>=70?'MASSIVE':score>=60?'HIGH LEVERAGE':score>=50?'FEATURED':score>=40?'WATCH':'ROUTINE'}
 function uncertainty(v){const p=clamp(Number(v)||0,0,100);return 1-Math.abs(p-50)/50}
@@ -204,10 +228,11 @@ function gameImportanceRows(){
   const sim=E.simulate?E.simulate(30000):[],simBy=Object.fromEntries(sim.map(x=>[x.team,x]));
   const st=E.currentStandings?E.currentStandings():[],stBy=Object.fromEntries(st.map(x=>[x.team,x]));
   const pow=E.powerMetrics?E.powerMetrics():[],powBy=Object.fromEntries(pow.map(x=>[x.team,x]));
-  const sched=E.schedule2026?E.schedule2026():{},cw=currentWeekNumber(),done=completedWeek(),maturity=clamp(done/14,0,1),rows=[];
+  const sched=scheduledGames(),cw=currentWeekNumber(),done=completedWeek(),maturity=clamp(done/14,0,1),rows=[];
   const forecast=Object.fromEntries(forecastRows().map(x=>[`${x.week}|${pair(x.teamA,x.teamB)}`,x]));
-  const completed=new Set((E.realResults?E.realResults():[]).filter(g=>(g.stage||'Regular Season')==='Regular Season').map(g=>`${Number(g.week)}|${pair(g.teamA||g.home,g.teamB||g.away)}`));
-  for(let week=1;week<=14;week++)for(const [a,b] of (sched[String(week)]||[])){
+  const completed=new Set((E.realResults?E.realResults():[]).map(g=>`${Number(g.week)}|${pair(g.teamA||g.home,g.teamB||g.away)}`));
+  for(let week=1;week<=Math.max(14,cw);week++)for(const [a,b] of (sched[String(week)]||[])){
+    const knockout=week===15&&E.officialRegularSeason?.();
     const ma=E.managerByTeam?E.managerByTeam(a):(Y.teams||[]).find(t=>t.team===a)?.manager||a,mb=E.managerByTeam?E.managerByTeam(b):(Y.teams||[]).find(t=>t.team===b)?.manager||b;
     const oa=simBy[a]||{},ob=simBy[b]||{},sa=stBy[a]||{},sb=stBy[b]||{},pa=powBy[a]||{},pb=powBy[b]||{};
     const ser=E.series?E.series(ma,mb):{w:0,l:0,total:0,postW:0,postL:0},post=(ser.postW||0)+(ser.postL||0),total=ser.total||0;
@@ -226,14 +251,16 @@ function gameImportanceRows(){
     const standingsClose=clamp(1-.58*Math.min(1,winGap/4)-.42*Math.min(1,seedGap/9),0,1);
     const avgSeed=(Number(oa.avgSeed||5.5)+Number(ob.avgSeed||5.5))/2,bubbleZone=clamp(1-Math.abs(avgSeed-6.2)/4.2,0,1);
     const standingsLeverage=maturity*(.55*standingsClose+.45*bubbleZone);
-    const phase=.15+.85*((week-1)/13);
+    const phase=.15+.85*((Math.min(week,14)-1)/13);
     const contenderClash=clamp((Number(oa.title||0)+Number(ob.title||0)+.45*(Number(oa.bye||0)+Number(ob.bye||0)))/36,0,1);
-    let clinch=0;
-    if(week===cw&&done>=8&&E.clinchInfo){for(const team of [a,b]){const c=E.clinchInfo(team)||{};if(c.playoffMagic===1||c.elimination===1)clinch=Math.max(clinch,1);else if((c.playoffMagic!=null&&c.playoffMagic<=2)||(c.elimination!=null&&c.elimination<=2))clinch=Math.max(clinch,.65)}}
+    // Quarterfinals guarantee an elimination. Keep the same eight-point
+    // clinch weight and cap the season phase at its regular-season maximum.
+    let clinch=knockout?1:0;
+    if(!knockout&&week===cw&&done>=8&&E.clinchInfo){for(const team of [a,b]){const c=E.clinchInfo(team)||{};if(c.playoffMagic===1||c.elimination===1)clinch=Math.max(clinch,1);else if((c.playoffMagic!=null&&c.playoffMagic<=2)||(c.elimination!=null&&c.elimination<=2))clinch=Math.max(clinch,.65)}}
     const components={stakes:24*stakes,competitiveness:16*competitive,rivalry:14*rivalry,standings:16*standingsLeverage,seasonPhase:12*phase,contender:10*contenderClash,clinch:8*clinch};
     const score=Math.round(clamp(Object.values(components).reduce((x,y)=>x+y,0),0,100));
-    const reasons=[];
-    const ranked=[['PLAYOFF LEVERAGE',components.stakes],['CLOSE MATCHUP',components.competitiveness],['RIVALRY',components.rivalry],['STANDINGS SWING',components.standings],['LATE-SEASON WEIGHT',components.seasonPhase],['TITLE/BYE EQUITY',components.contender],['CLINCH/ELIMINATION',components.clinch]].sort((x,y)=>y[1]-x[1]);
+    const reasons=knockout?['QUARTERFINAL']:[];
+    const ranked=[['PLAYOFF LEVERAGE',components.stakes],['CLOSE MATCHUP',components.competitiveness],['RIVALRY',components.rivalry],[knockout?'SEED GAP':'STANDINGS SWING',components.standings],[knockout?'WIN OR GO HOME':'LATE-SEASON WEIGHT',components.seasonPhase],[knockout?'TITLE ODDS':'TITLE/BYE EQUITY',components.contender],['CLINCH/ELIMINATION',components.clinch]].sort((x,y)=>y[1]-x[1]);
     for(const [name,val] of ranked)if(val>=5&&reasons.length<3)reasons.push(name);
     const h=E.matchupHistory?E.matchupHistory(a,b):{};
     rows.push({week,a,b,ma,mb,score,label:importanceLabel(score),components,reasons,series:`${ma} ${ser.w||0}-${ser.l||0} ${mb}`,rivalry:h.rivalry||'',completed:completed.has(`${week}|${pair(a,b)}`),playoffA:Number(oa.playoff||0),playoffB:Number(ob.playoff||0),titleA:Number(oa.title||0),titleB:Number(ob.title||0),pressA:Number(oa.press||0),pressB:Number(ob.press||0)});
@@ -244,10 +271,14 @@ function importanceBadge(r,small=false){return `<span class="importance-pill imp
 function importanceCard(r,rank){return `<article class="importance-card"><div class="importance-card-head"><span>#${rank} · WEEK ${r.week}</span>${importanceBadge(r)}</div><h3>${esc(r.a)} <span>vs</span> ${esc(r.b)}</h3><p>${esc(r.ma)} vs ${esc(r.mb)} · ${esc(r.series)}</p><div class="importance-reasons">${r.reasons.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="importance-odds"><small>${esc(r.a)}: ${r.playoffA.toFixed(1)}% playoffs · ${r.titleA.toFixed(1)}% title</small><small>${esc(r.b)}: ${r.playoffB.toFixed(1)}% playoffs · ${r.titleB.toFixed(1)}% title</small></div></article>`}
 function importanceBoardHTML(week=null){
   const all=gameImportanceRows(),rows=(week==null?all.filter(x=>!x.completed):all.filter(x=>x.week===Number(week))).sort((a,b)=>b.score-a.score||a.a.localeCompare(b.a));
-  if(!rows.length)return '<div class="model-awaiting">No ungraded regular-season games are available for this board.</div>';
+  if(!rows.length)return '';
   const top=week==null?rows.slice(0,10):rows;
   const lead=top[0];
-  return `<div class="importance-summary"><div><b>${lead.score}</b><span>${esc(lead.label)}</span></div><p><strong>${week==null?'Highest remaining leverage':'Week '+week+' headline'}:</strong> ${esc(lead.a)} vs ${esc(lead.b)}. ${esc(lead.reasons.join(' · '))}.</p></div><div class="importance-grid">${top.map((r,i)=>importanceCard(r,i+1)).join('')}</div>${week==null?'<div class="importance-method"><b>0–100 Game Importance Score.</b> Uses the cached 30,000-run playoff board, current standings, title/bye/press risk, matchup competitiveness, verified rivalry history, season timing and late-season clinch/elimination pressure.</div>':''}`;
+  const tiedQuarters=top.length===2&&top.every(r=>r.week===15&&r.score===lead.score);
+  const summary=tiedQuarters
+    ? 'The quarterfinals are tied for the highest importance score. Each winner earns a semifinal against a rested opponent.'
+    : `<strong>${week==null?'Highest remaining leverage':'Week '+week+' headline'}:</strong> ${esc(lead.a)} vs ${esc(lead.b)}. ${esc(lead.reasons.join(' · '))}.`;
+  return `<div class="importance-summary"><div><b>${lead.score}</b><span>${esc(lead.label)}</span></div><p>${summary}</p></div><div class="importance-grid">${top.map((r,i)=>importanceCard(r,tiedQuarters?1:i+1)).join('')}</div>${week==null?'<div class="importance-method"><b>0–100 Game Importance Score.</b> Uses the cached 30,000-run playoff board, current standings, title/bye/press risk, matchup competitiveness, verified rivalry history, season timing and late-season clinch/elimination pressure.</div>':''}`;
 }
 function annotateWeekImportance(week){
   const rows=gameImportanceRows().filter(r=>r.week===Number(week)).sort((a,b)=>a.a.localeCompare(b.a));
@@ -260,11 +291,13 @@ function annotateScheduleImportance(){
 function mountImportance(){
   const page=document.body.dataset.page;
   if(page==='schedule'){
-    insertAfter(document.querySelector('.page-hero'),section('Game Importance Index','WHAT ACTUALLY MATTERS',importanceBoardHTML(),'game-importance-section'));
+    const board=importanceBoardHTML();
+    if(board)insertAfter(document.querySelector('.page-hero'),section('Game Importance Index','WHAT ACTUALLY MATTERS',board,'game-importance-section'));
     annotateScheduleImportance();
   }else if(page==='week'){
     const q=new URLSearchParams(location.search),week=Number(q.get('week')||Y.week||1);
-    const anchor=document.querySelector('.page-hero');insertAfter(anchor,section(`Week ${week} Importance Board`,'LEVERAGE METER',importanceBoardHTML(week),'game-importance-section week-importance-section'));
+    const anchor=document.querySelector('.page-hero'),board=importanceBoardHTML(week);
+    if(board)insertAfter(anchor,section(`Week ${week} Importance Board`,'LEVERAGE METER',board,'game-importance-section week-importance-section'));
     annotateWeekImportance(week);
   }
 }

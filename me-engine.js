@@ -30,12 +30,13 @@
   }
   const preseasonMap=()=>{
     const model=Object.fromEntries((Y.modelOdds||[]).map(x=>[x.team,x]));
-    const ranks=teams().map(t=>t.rank||10),loR=Math.min(...ranks),hiR=Math.max(...ranks);
+    const preRank=t=>Y.preseasonRanks?.[t.team]??t.rank;
+    const ranks=teams().map(t=>preRank(t)||10),loR=Math.min(...ranks),hiR=Math.max(...ranks);
     const wins=(Y.modelOdds||[]).map(x=>num(x.projWins)),loW=Math.min(...wins,4),hiW=Math.max(...wins,9);
     let out={};
     for(const t of teams()){
       const m=model[t.team];
-      const rankScore=1-((num(t.rank)-loR)/(hiR-loR||1));
+      const rankScore=1-((num(preRank(t))-loR)/(hiR-loR||1));
       const winScore=m?((num(m.projWins)-loW)/(hiW-loW||1)):rankScore;
       out[t.team]=clamp(.25+.55*(.55*rankScore+.45*winScore),.18,.85);
     }
@@ -47,7 +48,7 @@
   }
   function schedule2026(){
     const out={};
-    for(let w=1;w<=14;w++) out[String(w)]=(Y.weekly?.[String(w)]?.matchups||[]).map(m=>[m[0],m[1]]);
+    for(let w=1;w<=Math.max(14,Number(Y.week)||1);w++) out[String(w)]=(Y.weekly?.[String(w)]?.matchups||[]).map(m=>[m[0],m[1]]);
     return out;
   }
   function realResults(){return (Y.results||[]).filter(x=>x&&String(x.status||'').toUpperCase()!=='DEMO');}
@@ -190,7 +191,13 @@
     if(idx===1)return 'Bye → projected 4/5 winner';if(idx===2)return 'Bye → projected 3/6 winner';if(idx===3)return `Projected vs ${f[5]?.team||'seed 6'}`;if(idx===4)return `Projected vs ${f[4]?.team||'seed 5'}`;if(idx===5)return `Projected vs ${f[3]?.team||'seed 4'}`;if(idx===6)return `Projected vs ${f[2]?.team||'seed 3'}`;return 'Consolation / press-conference field';
   }
   function teamNeed(team,row){if(row?.need)return row.need;const me=currentStandings().find(x=>x.team===team);if(!me)return'';const rem=14-me.gp;if(rem===0)return me.seed<=6?(me.seed<=2?'First-round bye secured.':'Championship bracket secured.'):'The microphones are still in play.';if(row.playoff>=80)return 'Protect the playoff spot and push for a top-two bye.';if(row.playoff>=55)return 'Stay above the cut; points-for tiebreaks matter.';if(row.playoff>=30)return 'Needs wins and help around the six-seed line.';return 'Needs a run before the bracket race gets away.';}
-  function implications(a,b){const st=currentStandings(),ga=st.find(x=>x.team===a)?.gp||0,gb=st.find(x=>x.team===b)?.gp||0,gp=Math.max(ga,gb);if(gp<5)return 'Early leverage: build the record and points-for cushion before the standings tighten.';if(gp<11)return 'This result can swing projected seed ranges and the pressure around the six-seed cut.';return 'Every result now hits playoff qualification, bye equity and press-conference risk directly.';}
+  function implications(a,b){
+    if(officialRegularSeason()){
+      const game=(Y.liveMatchupProjections||[]).find(x=>[x.teamA,x.teamB].includes(a)&&[x.teamA,x.teamB].includes(b));
+      if(game&&Y.week===15)return window.MEFFL_ENGINE.simulate().find(x=>x.team===a)?.need||'Quarterfinal';
+      return 'The regular-season standings are final.';
+    }
+    const st=currentStandings(),ga=st.find(x=>x.team===a)?.gp||0,gb=st.find(x=>x.team===b)?.gp||0,gp=Math.max(ga,gb);if(gp<5)return 'Early leverage: build the record and points-for cushion before the standings tighten.';if(gp<11)return 'This result can swing projected seed ranges and the pressure around the six-seed cut.';return 'Every result now hits playoff qualification, bye equity and press-conference risk directly.';}
   function demoBoard(week=1){
     const d=Y.weekly?.[String(week)]||{},ms=d.matchups||[];
     if(Number(week)!==1)return {week,mode:'DEMO',matchups:[]};
@@ -204,15 +211,16 @@
     return `<div class="score-grid ${compact?'compact':''}">${cards}</div>${String(board.mode||'').toUpperCase()==='DEMO'?'<div class="demo-note"><b>Week 1 preview mode.</b> Scores and game states are placeholders for the live-scoring interface and do not affect standings, odds, records or H2H.</div>':''}`;
   }
   function renderMatchupCard(a,b,week){
+    const result=realResults().find(g=>g.week===week&&[g.teamA,g.teamB].includes(a)&&[g.teamA,g.teamB].includes(b));
     const h=matchupHistory(a,b),p=100*winProb(a,b),fav=p>=50?a:b,favPct=Math.round(Math.max(p,100-p));
-    return `<article class="matchup-pro"><div class="matchup-pro-head"><span>WEEK ${esc(week)}</span><span class="rivalry-tag">${esc(h.rivalry)}</span></div><div class="matchup-pro-teams"><div>${badge(a)}<b>${esc(a)}</b><small>${esc(h.ma)}</small><strong>${Math.round(p)}%</strong></div><div class="matchup-vs">VS</div><div>${badge(b)}<b>${esc(b)}</b><small>${esc(h.mb)}</small><strong>${Math.round(100-p)}%</strong></div></div><div class="upset-meter"><span style="width:${p.toFixed(1)}%"></span></div><div class="matchup-history-grid"><div><small>VERIFIED H2H</small><b>${esc(h.ma)} ${h.w}-${h.l} ${esc(h.mb)}</b></div><div><small>PREVIOUS MEETING</small><b>${esc(h.previous)}</b></div><div><small>LARGEST VERIFIED WIN</small><b>${esc(h.biggest)}</b></div><div><small>CURRENT SERIES STREAK</small><b>${esc(h.streak)}</b></div></div><div class="scenario-line"><b>${esc(fav)} ${favPct}% favorite.</b> ${esc(implications(a,b))}</div></article>`;
+    return `<article class="matchup-pro"><div class="matchup-pro-head"><span>WEEK ${esc(week)}</span><span class="rivalry-tag">${esc(h.rivalry)}</span></div><div class="matchup-pro-teams"><div>${badge(a)}<b>${esc(a)}</b><small>${esc(h.ma)}</small><strong>${result?Number(result.teamA===a?result.scoreA:result.scoreB).toFixed(2):Math.round(p)+'%'}</strong></div><div class="matchup-vs">VS</div><div>${badge(b)}<b>${esc(b)}</b><small>${esc(h.mb)}</small><strong>${result?Number(result.teamA===b?result.scoreA:result.scoreB).toFixed(2):Math.round(100-p)+'%'}</strong></div></div>${result?'':`<div class="upset-meter"><span style="width:${p.toFixed(1)}%"></span></div>`}<div class="matchup-history-grid"><div><small>VERIFIED H2H</small><b>${esc(h.ma)} ${h.w}-${h.l} ${esc(h.mb)}</b></div><div><small>PREVIOUS MEETING</small><b>${esc(h.previous)}</b></div><div><small>LARGEST VERIFIED WIN</small><b>${esc(h.biggest)}</b></div><div><small>CURRENT SERIES STREAK</small><b>${esc(h.streak)}</b></div></div>${result?`<div class="scenario-line"><b>FINAL · ${esc(result.scoreA>result.scoreB?result.teamA:result.teamB)}</b> by ${Math.abs(result.scoreA-result.scoreB).toFixed(2)}</div>`:`<div class="scenario-line"><b>${esc(fav)} ${favPct}% favorite.</b> ${esc(implications(a,b))}</div>`}</article>`;
   }
   function officialRegularSeason(){const st=currentStandings();return st.length===10&&st.every(x=>x.gp>=14);}
   function seededField(){if(officialRegularSeason())return currentStandings().map(x=>({team:x.team,manager:x.manager,avgSeed:x.seed,seedLow:x.seed,seedHigh:x.seed}));return projectedField();}
   function postseasonBracket(week=15){
     const f=seededField(),s=i=>f[i-1]?.team||`Seed ${i}`,label=officialRegularSeason()?'OFFICIAL SEEDS':'PROJECTED FIELD';
     const title=`<div class="bracket-grid"><div class="bracket-col"><h3>Week 15 · Quarterfinals</h3><div class="bye-box">#1 ${esc(s(1))} — Bye</div><div class="bye-box">#2 ${esc(s(2))} — Bye</div><div class="bracket-game"><span>#3 ${esc(s(3))}</span><b>VS</b><span>#6 ${esc(s(6))}</span></div><div class="bracket-game"><span>#4 ${esc(s(4))}</span><b>VS</b><span>#5 ${esc(s(5))}</span></div></div><div class="bracket-col"><h3>Week 16 · Semifinals</h3><div class="bracket-game"><span>#1 ${esc(s(1))}</span><b>VS</b><span>4/5 winner</span></div><div class="bracket-game"><span>#2 ${esc(s(2))}</span><b>VS</b><span>3/6 winner</span></div></div><div class="bracket-col"><h3>Week 17 · Championship</h3><div class="bracket-game final"><span>Semifinal winner</span><b>VS</b><span>Semifinal winner</span></div></div></div>`;
-    const toilet=`<div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>The loser of the 9th-place game gets the microphone.</p><div class="bracket-grid"><div class="bracket-col"><h3>Week 15</h3><div class="bracket-game"><span>#7 ${esc(s(7))}</span><b>VS</b><span>#10 ${esc(s(10))}</span></div><div class="bracket-game"><span>#8 ${esc(s(8))}</span><b>VS</b><span>#9 ${esc(s(9))}</span></div></div><div class="bracket-col"><h3>Week 16–17</h3><div class="bracket-game final"><span>Loser of 7/10</span><b>VS</b><span>Loser of 8/9</span></div><div class="small">Lose again and the questions begin.</div></div><div class="bracket-col"><h3>${label}</h3><p class="small">Once all 14 regular-season games are final, projected seeds become official.</p></div></div></div>`;
+    const toilet=`<div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>The loser of the 9th-place game gets the microphone.</p><div class="bracket-grid"><div class="bracket-col"><h3>Week 16 · Projected</h3><div class="bracket-game"><span>#7 ${esc(s(7))}</span><b>VS</b><span>#10 ${esc(s(10))}</span></div><div class="bracket-game"><span>#8 ${esc(s(8))}</span><b>VS</b><span>#9 ${esc(s(9))}</span></div></div><div class="bracket-col"><h3>Week 17 · Ninth place</h3><div class="bracket-game final"><span>Loser of 7/10</span><b>VS</b><span>Loser of 8/9</span></div><div class="small">Lose again and the questions begin.</div></div><div class="bracket-col"><h3>${label}</h3><p class="small">Seeds 7–10 have a Week 15 bye. One consolation win avoids the microphone.</p></div></div></div>`;
     return `<div class="notice"><b>${label}</b> · Week ${esc(week)} postseason view</div>${title}${toilet}`;
   }
   function renderWarRoomIntel(){
@@ -224,7 +232,7 @@
     const powers=engine.powerMetrics?engine.powerMetrics():powerMetrics();
     const pow=Object.fromEntries(powers.map(x=>[x.team,x]));
     const rows=[...sim].sort((a,b)=>a.avgSeed-b.avgSeed);
-    return `<div class="war-grid">${rows.map(r=>{const c=engine.clinchInfo?engine.clinchInfo(r.team):clinchInfo(r.team),sos=engine.remainingSOS?engine.remainingSOS(r.team):remainingSOS(r.team),p=pow[r.team]||{};const seedRange=Number.isFinite(Number(r.seedLow))&&Number.isFinite(Number(r.seedHigh))&&r.seedLow!==''&&r.seedHigh!==''?`${r.seedLow}–${r.seedHigh}`:'—';const chips=[`Playoffs ${r.playoff}%`,`Bye ${r.bye}%`,`Title ${r.title}%`,`Press ${r.press}%`,`Seed ${seedRange}`,`SOS ${sos==null?'—':sos.toFixed(1)}`,`Streak ${streak[r.manager]||'—'}`];if(c.playoffMagic!=null)chips.push(`Magic ${c.playoffMagic}`);if(c.elimination!=null)chips.push(`Elim ${c.elimination}`);const path=engine.likelyOpponent?engine.likelyOpponent(r.team,sim):likelyOpponent(r.team,sim);return `<article class="war-card">${badge(r.team)}<div><p class="eyebrow dark">#${p.powerRank||'—'} POWER · ${esc(r.manager)}</p><h3>${esc(r.team)}</h3><p>${esc(teamNeed(r.team,r))}</p>${Y.currentRosterNeeds?.[r.team]?`<p><b>Roster focus:</b> ${esc(Y.currentRosterNeeds[r.team])}</p>`:''}<div class="war-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="scenario-line"><b>Likely path:</b> ${esc(path)}</div></div></article>`;}).join('')}</div>`;
+    return `<div class="war-grid">${rows.map(r=>{const c=engine.clinchInfo?engine.clinchInfo(r.team):clinchInfo(r.team),sos=engine.remainingSOS?engine.remainingSOS(r.team):remainingSOS(r.team),p=pow[r.team]||{};const seedRange=Number.isFinite(Number(r.seedLow))&&Number.isFinite(Number(r.seedHigh))&&r.seedLow!==''&&r.seedHigh!==''?`${r.seedLow}–${r.seedHigh}`:'—';const chips=[`Playoffs ${r.playoff}%`,`Bye ${r.bye}%`,`Title ${r.title}%`,`Press ${r.press}%`,`Seed #${r.avgSeed}`,`Streak ${streak[r.manager]||'—'}`];if(c.playoffMagic!=null)chips.push(`Magic ${c.playoffMagic}`);if(c.elimination!=null)chips.push(`Elim ${c.elimination}`);const path=engine.likelyOpponent?engine.likelyOpponent(r.team,sim):likelyOpponent(r.team,sim);return `<article class="war-card">${badge(r.team)}<div><p class="eyebrow dark">#${p.powerRank||'—'} POWER · ${esc(r.manager)}</p><h3>${esc(r.team)}</h3><p>${esc(teamNeed(r.team,r))}</p>${Y.currentRosterNeeds?.[r.team]?`<p><b>Roster focus:</b> ${esc(Y.currentRosterNeeds[r.team])}</p>`:''}<div class="war-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="scenario-line"><b>Likely path:</b> ${esc(path)}</div></div></article>`;}).join('')}</div>`;
   }
   function playoffAppearances(){
     const good=new Set(['Quarterfinal','Semifinal','Final','3rd','3rd Place','5th','5th Place']);const by={};
@@ -266,6 +274,10 @@
       const hi=[...complete].sort((a,b)=>b.pf-a.pf)[0];replace('Highest single-season PF',{holder:hi.manager,number:hi.pf.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),receipt:`${hi.year}.`});
       const lo=[...complete].sort((a,b)=>a.pf-b.pf)[0];replace('Lowest single-season PF',{holder:lo.manager,number:lo.pf.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),receipt:`${lo.year}.`});
     }
+    const threeYears=(Y.transactionLeaderboard||[]).flatMap(([manager,...counts])=>[0,1].map(i=>({
+      manager,first:2023+i,total:counts.slice(i,i+3).reduce((sum,n)=>sum+num(n),0)
+    }))).sort((a,b)=>b.total-a.total)[0];
+    if(threeYears)replace('Most moves, three years',{holder:threeYears.manager,number:String(threeYears.total),receipt:`${threeYears.first}–${threeYears.first+2} · through Week ${Number(Y.week)||1} waivers.`});
     const win=[...Object.entries(streaks)].sort((a,b)=>b[1].mw-a[1].mw||a[0].localeCompare(b[0]))[0],loss=[...Object.entries(streaks)].sort((a,b)=>b[1].ml-a[1].ml||a[0].localeCompare(b[0]))[0];
     if(win)replace('Longest regular-season win streak',{holder:win[0],number:String(win[1].mw),receipt:'All seasons combined.'});
     if(loss)replace('Longest regular-season losing streak',{holder:loss[0],number:String(loss[1].ml),receipt:'All seasons combined.'});
