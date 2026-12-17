@@ -1,0 +1,10 @@
+MIS.EXP  |  WEEK 15  |  FACTUAL IMPORT
+Passed 2,571 integration checks and an independent 12,361-check audit.
+
+The 70 regular-season results reproduce all 10 records, seeds, streaks, PF and PA. All 241 prior-season games remain intact for 311 combined receipts. All 14 previous forecast locks and 13 previous import snapshots survive intact. Rerunning the importer preserves the full season state.
+
+Applying new transactions in chronological order reproduces each team's completed and current player lists. All 180 starting slots are eligible. The cumulative transaction ledger now has 283 entries, including 21 new moves. Overlap handling preserves the original order of the previous 262. All 10 budgets reconcile to $499 total. Prior waiver order is dated December 9.
+
+The runtime reproduces the source-backed snapshot for 158 completed players, 156 current players, 100 available players, two quarterfinals and six idle teams. Future actuals are null. There are 140 lineup autopsies and 251 acquisition receipts. Of 17 new acquisitions, 11 count from Week 14. The six later adds receive no Week 14 points.
+
+No historical modules, collector code, hosting settings or automated market files were changed.

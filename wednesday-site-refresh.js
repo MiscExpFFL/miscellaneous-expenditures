@@ -18,7 +18,7 @@ function commissioner(){
 }
 function stock(){
   if(!['home','warroom'].includes(page()))return;
-  document.querySelectorAll('.stock-market-section .stock-model-note').forEach(n=>n.innerHTML='<b>Week '+week()+' Wednesday edition.</b> Franchise prices, ranks and signals use the live Power Index and the same model state as Odds and the War Room, based on results through Week '+done()+' and the post-waiver roster snapshot.');
+  document.querySelectorAll('.stock-market-section .stock-model-note').forEach(n=>n.innerHTML='<b>Week '+week()+' Wednesday close.</b> Franchise prices, ranks and signals use the live Power Index and the same model state as Odds and the War Room, based on results through Week '+done()+' and the post-waiver roster snapshot.');
 }
 function h2h(E){
   if(page()!=='h2h')return;
@@ -43,6 +43,12 @@ function records(E){
   if(cw&&(!pw||cw[1].mw>pw[1].mw))changes.push('NEW RECORD: '+cw[0]+' W'+cw[1].mw+' is the longest regular-season win streak.');
   if(cl&&(!pl||cl[1].ml>pl[1].ml))changes.push('NEW RECORD: '+cl[0]+' L'+cl[1].ml+' is the longest regular-season losing streak.');
   const rec=g=>{const a=Number(g.scoreA),b=Number(g.scoreB);return a>=b?g.managerA+' '+a.toFixed(2)+'–'+b.toFixed(2)+' '+g.managerB:g.managerB+' '+b.toFixed(2)+'–'+a.toFixed(2)+' '+g.managerA};
+  if(done()===14&&E.officialRegularSeason?.()){
+    const leader=E.recordWatch().find(r=>r.record==='Highest single-season PF');
+    if(leader?.receipt==='2026.')changes.push(leader.holder+' set the regular-season scoring record with '+leader.number+' points, passing Tommy’s 1,655.30 in 2025.');
+    const moves=E.recordWatch().find(r=>r.record==='Most moves, three years');
+    if(moves?.receipt.startsWith('2024'))changes.push(moves.holder+' has '+moves.number+' moves across 2024–26.');
+  }
   const earlier=all.filter(g=>!(Number(g.year)===2026&&Number(g.week)===done()));
   if(earlier.length){
     const oldScores=earlier.flatMap(g=>[Number(g.scoreA),Number(g.scoreB)]),oldHigh=Math.max(...oldScores),oldLow=Math.min(...oldScores);
@@ -65,7 +71,7 @@ function records(E){
 function schedule(E){
   if(page()!=='schedule')return;
   const map=new Map((E.realResults?E.realResults():[]).filter(g=>(g.stage||'Regular Season')==='Regular Season').map(g=>[(Number(g.week)||0)+'|'+pair(g.teamA||g.home,g.teamB||g.away),g]));
-  const lede=document.querySelector('.page-hero .lede');if(lede)lede.textContent='Weeks 1–'+done()+' are locked with final results. Week '+week()+' is the current slate; future weeks keep the latest H2H context.';
+  const lede=document.querySelector('.page-hero .lede');if(lede)lede.textContent='All 70 regular-season games are final. Week 15 has two quarterfinals and six byes.';
   for(const c of document.querySelectorAll('.schedule-team-card')){const team=c.querySelector('h3')?.textContent.trim();for(const line of c.querySelectorAll('.schedule-line')){const w=Number((line.getAttribute('href')||'').match(/week=(\d+)/)?.[1]||0),opp=line.querySelector('.schedule-opponent b')?.textContent.trim(),g=map.get(w+'|'+pair(team,opp)),tags=line.querySelector('.schedule-tags');if(!g||!tags||tags.querySelector('.final-result-tag'))continue;const same=(g.teamA||g.home)===team,sa=Number(same?(g.scoreA??g.homeScore):(g.scoreB??g.awayScore)),sb=Number(same?(g.scoreB??g.awayScore):(g.scoreA??g.homeScore));tags.insertAdjacentHTML('afterbegin','<em class="final-result-tag">'+(sa>sb?'W':'L')+' · '+sa.toFixed(2)+'–'+sb.toFixed(2)+'</em>')}}
   for(const c of document.querySelectorAll('.schedule-week-card')){const w=Number((c.querySelector('.schedule-week-head span')?.textContent||'').match(/\d+/)?.[0]||0);for(const row of c.querySelectorAll('.schedule-master-game')){const names=[...row.querySelectorAll('b')].map(x=>x.textContent.trim()),g=map.get(w+'|'+pair(names[0],names[1])),box=row.querySelector('div:last-child');if(!g||!box||box.querySelector('.final-result-tag'))continue;const same=(g.teamA||g.home)===names[0],sa=Number(same?(g.scoreA??g.homeScore):(g.scoreB??g.awayScore)),sb=Number(same?(g.scoreB??g.awayScore):(g.scoreA??g.homeScore));box.insertAdjacentHTML('afterbegin','<em class="final-result-tag">FINAL · '+sa.toFixed(2)+'–'+sb.toFixed(2)+'</em>')}}
 }
@@ -78,7 +84,7 @@ function franchise(E){
   if(!hero||document.getElementById('franchise-current-week'))return;
   let lastText='No completed 2026 result yet.';
   if(last){const same=(last.teamA||last.home)===team,sa=Number(same?(last.scoreA??last.homeScore):(last.scoreB??last.awayScore)),sb=Number(same?(last.scoreB??last.awayScore):(last.scoreA??last.homeScore)),opp=same?(last.teamB||last.away):(last.teamA||last.home);lastText='Week '+last.week+': '+(sa>sb?'W ':'L ')+sa.toFixed(2)+'–'+sb.toFixed(2)+' vs '+opp;}
-  let nextText='Upcoming matchup unavailable.';
+  let nextText=Y().weekly?.[week()]?.byes?.includes(team)?E.likelyOpponent(team):'Upcoming matchup unavailable.';
   if(up){const same=up.teamA===team,opp=same?up.teamB:up.teamA,proj=Number(same?up.projA:up.projB),oppProj=Number(same?up.projB:up.projA);nextText='Week '+week()+': vs '+opp+(Number.isFinite(proj)&&Number.isFinite(oppProj)?' · Yahoo '+proj.toFixed(2)+'–'+oppProj.toFixed(2):'');}
   hero.insertAdjacentHTML('afterend','<section class="section alt" id="franchise-current-week"><div class="shell"><div class="notice"><b>Current week:</b> '+esc(lastText)+' <b>Next:</b> '+esc(nextText)+'</div></div></section>');
 }

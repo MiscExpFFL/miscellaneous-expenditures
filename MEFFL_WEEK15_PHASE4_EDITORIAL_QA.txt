@@ -1,0 +1,10 @@
+MIS.EXP  |  WEEK 15  |  EDITORIAL
+176 integration and preservation checks passed.
+
+The permanent Week 14 recap “Tom Takes First, Andrew Gets Two Thank-You Cards” covers five results, the three-way tie for first and four-way tie for fifth, high and low scores, the 12.74 closest finish, 47.60 blowout, bench choices and the model sweep. All five original previews survive in the Week 14 editorial package and game cards.
+
+Week 15’s “The Last Guy to Beat Matt” covers both quarterfinals and all six idle teams. Matt F. lost 109.66–78.72 to Matty B. in Week 7 and won every game since. Matty leads 5–3 including the 2024 seventh-place game. Tommy leads Patrick 5–2 including a 2.84 semifinal win in 2025. Both current score pairs match the frozen model and Yahoo forecasts.
+
+The preview distinguishes championship byes from consolation inactivity and only describes future consolation pairings as projected. Status tags are from the Wednesday capture. Five waiver claims cost $20 on December 16 and the December 12 Okonkwo claim brings new spending to $25. All ten roster notes reflect roster and budget checks. Eight awards per edition. No commissioner copy was supplied or invented.
+
+All previous articles, historical modules, model receipts and original prediction locks remain available. The editorial replay is idempotent.
