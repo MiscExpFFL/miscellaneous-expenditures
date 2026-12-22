@@ -103,3 +103,9 @@ document.write('<script src="week15-completed.js?v=meffl-20261216-w15p2"></scrip
 document.write('<script src="week15-yahoo-data.js?v=meffl-20261216-w15p2"></script>');
 document.write('<script src="week15-models.js?v=meffl-20261216-w15p3"></script>');
 document.write('<script src="week15-wednesday-editorial.js?v=meffl-20261216-w15p5"></script>');
+document.write('<script src="week16-core.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-transactions.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-available.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-rosters.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-completed.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-yahoo-data.js?v=meffl-20261222-w16p2"></script>');

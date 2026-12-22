@@ -1,0 +1,8 @@
+MIS.EXP  |  WEEK 16  |  FACTUAL IMPORT
+3,279 integration checks and 13,780 separate source and runtime checks passed, including repeat import, all 90 directed head-to-head comparisons, all earlier imports and the 15 prior forecast locks.
+
+The regular season remains at 70 games with unchanged records, seeds, streaks, points and all-play results. Two postseason quarterfinals bring the 2026 total to 72 and the full archive to 313. Tommy beat Patrick 145.84–96.96. Matty B. beat Matt F. 141.20–100.50. Six idle teams have no new result. The four active teams averaged 121.125 points.
+
+There are 144 lineup reviews. Tommy left 9.60 on the bench, Patrick 21.30, Matt F. 19.80 and Matty B. 8.60. Neither loss could have been avoided. Bye rosters remain in the source snapshot, outside all game and acquisition scoring.
+
+All 290 transactions and 258 acquisition receipts reconcile. The seven additions produced 33.20 rostered points across three active-team pickups. In total, 24 active Week 15 acquisitions earned 237.10 rostered points. A later acquisition by the same manager now supersedes an earlier missing drop for scoring. This corrects duplicate Week 13 credits for Tyler Allgeier (21.30) and the Bengals (4.00), prevents Allgeier’s Week 15 double credit (5.90) and removes his spurious Week 14 bye appearance. The raw transaction ledger and historical imports remain unchanged.

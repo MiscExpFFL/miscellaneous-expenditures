@@ -170,8 +170,8 @@
   function acquisitionStartWeek(a,snaps){
     const fallback=Number(a.firstTargetWeek)||1;if(!receiptTimingEnabled(a))return fallback;
     const completed=Number(a.firstCompletedWeek),clock=receiptClock(a);
-    if(!clock||clock.captureDay!==3||completed<1||fallback!==completed+1)return fallback;
-    const targetTuesday=clock.captureDate-86400000;
+    if(!clock||![2,3].includes(clock.captureDay)||completed<1||fallback!==completed+1)return fallback;
+    const targetTuesday=clock.captureDate-(clock.captureDay-2)*86400000;
     if(clock.at<targetTuesday-7*86400000||clock.at>=targetTuesday)return fallback;
     const snapshot=snaps.find(s=>s.capturedAt===a.capturedAt&&Number(s.completedWeek)===completed),roster=(snapshot?.data?.completedLineups||[]).find(r=>r.manager===a.manager||r.team===a.team);
     return roster?.players?.some(p=>String(p.name).toLowerCase()===String(a.add).toLowerCase())?completed:fallback;
@@ -203,8 +203,8 @@
     const fallback=Number(drop.firstTargetWeek)||1;
     if(!receiptTradePlayers(drop,'dropped').length)return fallback;
     const completed=Number(drop.firstCompletedWeek),clock=receiptClock(drop);
-    if(!clock||clock.captureDay!==3||completed<1||fallback!==completed+1)return fallback;
-    const targetTuesday=clock.captureDate-86400000;
+    if(!clock||![2,3].includes(clock.captureDay)||completed<1||fallback!==completed+1)return fallback;
+    const targetTuesday=clock.captureDate-(clock.captureDay-2)*86400000;
     if(clock.at<targetTuesday-7*86400000||clock.at>=targetTuesday)return fallback;
     const snapshot=snaps.find(s=>s.capturedAt===drop.capturedAt&&Number(s.completedWeek)===completed),rows=completedRows(snapshot),sender=rows.find(r=>r.manager===drop.manager||r.team===drop.team),name=String(add.add).toLowerCase();
     // Use completed-week ownership to date a trade exit. An absent player alone
@@ -213,13 +213,19 @@
   }
 
   function acquisitionRows(){
+    const activeGames=new Set(allGames().filter(g=>Number(g.year)===currentYear&&scored(g)).flatMap(g=>[g.managerA,g.managerB].map(m=>g.week+'|'+m)));
     const events=txEvents(),adds=acquisitionEvents(events),drops=events.filter(x=>x.drop),snaps=completedSnapshots();
-    return adds.map(a=>{
-      const firstSeen=Number(a.firstTargetWeek)||1,timingAware=receiptTimingEnabled(a),start=acquisitionStartWeek(a,snaps),addClock=timingAware?receiptClock(a):null;
+    // Close the scoring window when the same manager reacquires a player.
+    // Missing intervening transactions are never fabricated as drops.
+    const starts=adds.map(a=>acquisitionStartWeek(a,snaps));
+    return adds.map((a,i)=>{
+      const firstSeen=Number(a.firstTargetWeek)||1,timingAware=receiptTimingEnabled(a),start=starts[i],addClock=timingAware?receiptClock(a):null;
       const laterDrop=drops.filter(d=>{if(d.manager!==a.manager||!receiptDropMatches(d,a)||Number(d.firstTargetWeek)<firstSeen)return false;const clock=timingAware?receiptClock(d):null;return !addClock||!clock||clock.at>addClock.at}).sort((x,y)=>{const xc=timingAware?receiptClock(x):null,yc=timingAware?receiptClock(y):null;return xc&&yc?xc.at-yc.at:x.firstTargetWeek-y.firstTargetWeek})[0];const stop=laterDrop?acquisitionDropWeek(laterDrop,a,snaps):Infinity;
+      const next=adds.reduce((end,x,j)=>x.manager===a.manager&&String(x.add).toLowerCase()===String(a.add).toLowerCase()&&starts[j]>start?Math.min(end,starts[j]):end,Infinity);
+      const supersededWeek=next<stop?next:null;
       let impact=0,weeks=0,weekScores=[];
-      for(const s of snaps){const w=Number(s.completedWeek);if(w<start||w>=stop)continue;const roster=completedRows(s).find(r=>r.manager===a.manager||r.team===a.team),p=roster?.players?.find(p=>String(p.name).toLowerCase()===String(a.add).toLowerCase()),pts=timingAware&&p?.points==null&&p?.recent==null?null:rosterPoint(p);if(pts!=null){impact+=pts;weeks++;weekScores.push({week:w,points:pts})}}
-      return {...a,startWeek:start,dropWeek:Number.isFinite(stop)?stop:null,impact,weeksScored:weeks,weekScores,faab:num(a.faab)??0,...(start!==firstSeen?{timingBasis:'Transaction date and completed-week roster ownership'}:{})};
+      for(const s of snaps){const w=Number(s.completedWeek);if(w<start||w>=stop||w>=next||(w>14&&!activeGames.has(w+'|'+a.manager)))continue;const roster=completedRows(s).find(r=>r.manager===a.manager||r.team===a.team),p=roster?.players?.find(p=>String(p.name).toLowerCase()===String(a.add).toLowerCase()),pts=timingAware&&p?.points==null&&p?.recent==null?null:rosterPoint(p);if(pts!=null){impact+=pts;weeks++;weekScores.push({week:w,points:pts})}}
+      return {...a,...(supersededWeek?{supersededWeek}:{}),startWeek:start,dropWeek:Number.isFinite(stop)?stop:null,impact,weeksScored:weeks,weekScores,faab:num(a.faab)??0,...(start!==firstSeen?{timingBasis:'Transaction date and completed-week roster ownership'}:{})};
     });
   }
 
@@ -234,7 +240,7 @@
     return rows.map(x=>({...x,grade:gradeMap[x.manager]||'INC'}));
   }
 
-  function resultForManagerWeek(manager,week){return allGames().find(g=>Number(g.year)===currentYear&&Number(g.week)===Number(week)&&String(g.stage||'Regular Season')==='Regular Season'&&(g.managerA===manager||g.managerB===manager)&&scored(g))}
+  function resultForManagerWeek(manager,week){return allGames().find(g=>Number(g.year)===currentYear&&Number(g.week)===Number(week)&&(g.managerA===manager||g.managerB===manager)&&scored(g))}
   function officialScore(g,m){return g.managerA===m?num(g.scoreA):num(g.scoreB)}
   function opponentScore(g,m){return g.managerA===m?num(g.scoreB):num(g.scoreA)}
   function opponentManager(g,m){return g.managerA===m?g.managerB:g.managerA}
@@ -282,15 +288,15 @@
 
   function transactionsByWeek(){const map={};for(const x of txEvents()){const w=Number(x.firstTargetWeek)||1;(map[w]??=[]).push(x)}return map}
   function pulseWeeks(){
-    const games=allGames().filter(g=>Number(g.year)===currentYear&&String(g.stage||'Regular Season')==='Regular Season'&&scored(g)),groups={};for(const g of games)(groups[Number(g.week)]??=[]).push(g);const tx=transactionsByWeek();return Object.entries(groups).map(([w,gs])=>{const scores=gs.flatMap(g=>[{m:g.managerA,team:g.teamA||teamByManager(g.managerA),s:num(g.scoreA)},{m:g.managerB,team:g.teamB||teamByManager(g.managerB),s:num(g.scoreB)}]),high=[...scores].sort((a,b)=>b.s-a.s)[0],low=[...scores].sort((a,b)=>a.s-b.s)[0],close=[...gs].sort((a,b)=>Math.abs(num(a.scoreA)-num(a.scoreB))-Math.abs(num(b.scoreA)-num(b.scoreB)))[0],blow=[...gs].sort((a,b)=>Math.abs(num(b.scoreA)-num(b.scoreB))-Math.abs(num(a.scoreA)-num(a.scoreB)))[0];return {week:Number(w),games:gs.length,avg:mean(scores.map(x=>x.s)),high,low,close,blow,transactions:(tx[Number(w)]||[]).length,headline:Y.weekly?.[w]?.headline||'',gotw:Y.weekly?.[w]?.gameOfWeek||''}}).sort((a,b)=>a.week-b.week)
+    const games=allGames().filter(g=>Number(g.year)===currentYear&&scored(g)),groups={};for(const g of games)(groups[Number(g.week)]??=[]).push(g);const tx=transactionsByWeek();return Object.entries(groups).map(([w,gs])=>{const scores=gs.flatMap(g=>[{m:g.managerA,team:g.teamA||teamByManager(g.managerA),s:num(g.scoreA)},{m:g.managerB,team:g.teamB||teamByManager(g.managerB),s:num(g.scoreB)}]),high=[...scores].sort((a,b)=>b.s-a.s)[0],low=[...scores].sort((a,b)=>a.s-b.s)[0],close=[...gs].sort((a,b)=>Math.abs(num(a.scoreA)-num(a.scoreB))-Math.abs(num(b.scoreA)-num(b.scoreB)))[0],blow=[...gs].sort((a,b)=>Math.abs(num(b.scoreA)-num(b.scoreB))-Math.abs(num(a.scoreA)-num(a.scoreB)))[0];return {week:Number(w),games:gs.length,avg:mean(scores.map(x=>x.s)),high,low,close,blow,transactions:(tx[Number(w)]||[]).length,headline:Y.weekly?.[w]?.headline||'',gotw:Y.weekly?.[w]?.gameOfWeek||''}}).sort((a,b)=>a.week-b.week)
   }
   function gameLabel(g){if(!g)return '—';const a=num(g.scoreA),b=num(g.scoreB),wa=a>=b?g.managerA:g.managerB,wb=a>=b?g.managerB:g.managerA,sa=Math.max(a,b),sb=Math.min(a,b);return `${wa} ${sa.toFixed(2)}–${sb.toFixed(2)} ${wb}`}
   function timelineEvents(){
     const out=[{sort:0,label:'PRESEASON',title:'Draft board locked',body:`The ${currentYear} roster construction and preseason rankings became the baseline for every live model that follows.`,kind:'draft'}];
     const first=IMPORTS[0];if(first)out.push({sort:.2,label:'DATA PIPELINE',title:'Collector connected',body:`Validated league snapshot received · ${Number(first.validation?.counts?.rosters||0)} rosters · ${Number(first.validation?.counts?.upcoming||0)} upcoming matchups.`,kind:'data'});
     if(Y.weekly?.['1']?.headline)out.push({sort:.4,label:'WEEK 1',title:Y.weekly['1'].headline,body:Y.weekly['1'].gameOfWeek?`Game of the Week: ${Y.weekly['1'].gameOfWeek}.`:'The opening preview is published.',kind:'editorial'});
-    for(const p of pulseWeeks())out.push({sort:p.week,label:`WEEK ${p.week} FINAL`,title:`${p.high.m} set the weekly pace at ${p.high.s.toFixed(2)}`,body:`League average ${p.avg.toFixed(2)} · closest game ${gameLabel(p.close)} · biggest margin ${Math.abs(num(p.blow.scoreA)-num(p.blow.scoreB)).toFixed(2)}.`,kind:'final'});
-    const seenWednesdayWeeks=new Set();for(const s of IMPORTS.filter(x=>String(x.workflow||'').toLowerCase()==='wednesday-combined'||String(x.mode||'').toUpperCase()==='WEDNESDAY')){const tw=Number(s.targetWeek)||1;if(seenWednesdayWeeks.has(tw))continue;seenWednesdayWeeks.add(tw);out.push({sort:tw-.1,label:`WEEK ${tw}`,title:'Wednesday snapshot locked',body:`The post-waiver roster and FAAB snapshot was locked for the week.`,kind:'waivers'})}
+    for(const p of pulseWeeks())out.push({sort:p.week,label:`WEEK ${p.week} FINAL`,title:`${p.high.m} set the weekly pace at ${p.high.s.toFixed(2)}`,body:`${p.week>14?"Active-team average":"League average"} ${p.avg.toFixed(2)} · closest game ${gameLabel(p.close)} · biggest margin ${Math.abs(num(p.blow.scoreA)-num(p.blow.scoreB)).toFixed(2)}.`,kind:'final'});
+    const seenWednesdayWeeks=new Set();for(const s of IMPORTS.filter(x=>String(x.workflow||'').toLowerCase()==='wednesday-combined'||String(x.mode||'').toUpperCase()==='WEDNESDAY')){const tw=Number(s.targetWeek)||1;if(seenWednesdayWeeks.has(tw))continue;seenWednesdayWeeks.add(tw);out.push({sort:tw-.1,label:`WEEK ${tw}`,title:tw===16?'Tuesday snapshot locked':'Wednesday snapshot locked',body:tw===16?'December 22 lineups and budgets were captured before the December 23 waiver run.':'The post-waiver roster and FAAB snapshot was locked for the week.',kind:'waivers'})}
     return out.sort((a,b)=>a.sort-b.sort);
   }
 
@@ -312,7 +318,7 @@
     const scored=rows.filter(x=>x.scoredAdds>0),top=scored[0],bestAdd=[...rows].filter(x=>x.bestAdd?.weeksScored).sort((a,b)=>(b.bestAdd?.impact||0)-(a.bestAdd?.impact||0))[0],acqs=acquisitionRows().sort((a,b)=>b.startWeek-a.startWeek||b.impact-a.impact),worstBurn=[...acqs].filter(x=>x.faab>0&&x.weeksScored>0).sort((a,b)=>(a.impact/(a.faab||1))-(b.impact/(b.faab||1)))[0];
     const body=`<div class="analytics-stat-grid">${statCard('Front-office leader',top?`${top.manager} · ${top.grade}`:'Awaiting Week 1','Grades activate when acquired players produce scored weeks')}${statCard('Best acquisition',bestAdd?`${bestAdd.bestAdd.add} · ${bestAdd.bestAdd.impact.toFixed(2)} pts`:'Awaiting Week 1',bestAdd?`${bestAdd.manager} · from Week ${bestAdd.bestAdd.startWeek}`:'The acquisition tracker is already armed')}${statCard('Worst FAAB burn',worstBurn?`${worstBurn.add} · $${worstBurn.faab}`:'Not enough scored data',worstBurn?`${worstBurn.impact.toFixed(2)} points after acquisition`:'Activates after paid claims produce points')}${statCard('Moves logged',String(rows.reduce((s,x)=>s+x.moves,0)),'2026 deduplicated manager activity')}${statCard('FAAB tied to adds',`$${rows.reduce((s,x)=>s+x.faab,0).toFixed(0)}`,'Public completed spending only')}</div>`+
       table(['Manager','Grade','Moves','FAAB','Acquisition pts','Best add','Cost / pt'],rows.map(r=>`<tr><td><b>${e(r.manager)}</b><div class="table-sub">${e(r.team)}</div></td><td><span class="analytics-grade grade-${slug(r.grade)}">${e(r.grade)}</span></td><td>${r.moves}</td><td>$${r.faab.toFixed(0)}</td><td>${r.scoredAdds?r.impact.toFixed(2):'—'}</td><td>${r.bestAdd?.weeksScored?`<b>${e(r.bestAdd.add)}</b><div class="table-sub">${r.bestAdd.impact.toFixed(2)} pts</div>`:'—'}</td><td>${r.costPerPoint!=null&&r.scoredAdds?`$${r.costPerPoint.toFixed(2)}`:'—'}</td></tr>`).join(''),'front-office-table')+
-      `<div class="analytics-subsection"><h3>Acquisition receipts</h3>${acqs.length?table(['Manager','Added','Start','FAAB','Scored weeks','Impact','Status'],acqs.map(x=>`<tr><td><b>${e(x.manager)}</b></td><td>${e(x.add)}</td><td>W${x.startWeek}</td><td>$${x.faab.toFixed(0)}</td><td>${x.weeksScored}</td><td>${x.weeksScored?x.impact.toFixed(2):'—'}</td><td>${x.weeksScored?'Tracking':'Awaiting points'}</td></tr>`).join('')):`<div class="analytics-empty compact"><b>No acquisition receipts yet.</b><p>The first completed add, waiver claim or trade acquisition will appear here automatically.</p></div>`}</div>`+
+      `<div class="analytics-subsection"><h3>Acquisition receipts</h3><p>Points include all rostered acquisitions in weeks when the team played. Playoff byes earn no credit.</p>${acqs.length?table(['Manager','Added','Start','FAAB','Scored weeks','Impact','Status'],acqs.map(x=>`<tr><td><b>${e(x.manager)}</b></td><td>${e(x.add)}</td><td>W${x.startWeek}</td><td>$${x.faab.toFixed(0)}</td><td>${x.weeksScored}</td><td>${x.weeksScored?x.impact.toFixed(2):'—'}</td><td>${x.supersededWeek?'Reacquired W'+x.supersededWeek:x.dropWeek?'Closed':x.weeksScored?'Tracking':'Awaiting points'}</td></tr>`).join('')):`<div class="analytics-empty compact"><b>No acquisition receipts yet.</b><p>The first completed add, waiver claim or trade acquisition will appear here automatically.</p></div>`}</div>`+
       `<div class="analytics-subsection"><h3>Historical activity efficiency</h3>${table(['Manager','Career moves','Regular-season wins','Wins / 100 moves'],historical.map(r=>`<tr><td><b>${e(r.manager)}</b></td><td>${r.moves}</td><td>${r.w}</td><td>${r.per100==null?'—':r.per100.toFixed(1)}</td></tr>`).join(''))}</div>`;
     return section('front-office','FRONT OFFICE','Transaction ROI & front-office grades',body,'')
   }
@@ -333,8 +339,8 @@
 
   function renderPulse(){
     const pulse=pulseWeeks(),events=timelineEvents(),latest=pulse.at(-1),tx=txEvents();
-    const kpis=`<div class="analytics-stat-grid">${statCard('Completed weeks',String(pulse.length),'2026 regular season')}${statCard('League transactions',String(tx.length),'Unique collector receipts')}${statCard('Current weekly headline',Y.weekly?.[String(Math.max(1,pulse.length+1))]?.headline||Y.weekly?.['1']?.headline||'Week 1','League Desk')}${statCard('Latest league average',latest?latest.avg.toFixed(2):'Preseason',latest?`Week ${latest.week}`:'First scores are next')}</div>`;
-    const weekCards=pulse.length?`<div class="pulse-week-grid">${pulse.map(p=>`<article class="pulse-card"><span>WEEK ${p.week}</span><h3>${e(p.high.m)} · ${p.high.s.toFixed(2)}</h3><p>League avg <b>${p.avg.toFixed(2)}</b></p><dl><div><dt>Closest</dt><dd>${e(gameLabel(p.close))}</dd></div><div><dt>Biggest margin</dt><dd>${Math.abs(num(p.blow.scoreA)-num(p.blow.scoreB)).toFixed(2)}</dd></div><div><dt>Moves entering week</dt><dd>${p.transactions}</dd></div></dl></article>`).join('')}</div>`:`<div class="analytics-empty compact"><b>Week 1 is the first live pulse.</b><p>The timeline already has the draft, collector connection and opening preview; score-based pulse cards appear as soon as the first five finals are imported.</p></div>`;
+    const kpis=`<div class="analytics-stat-grid">${statCard('Completed weeks',String(pulse.length),'Regular season and playoffs')}${statCard('League transactions',String(tx.length),'Unique collector receipts')}${statCard('Current weekly headline',Y.weekly?.[String(Math.max(1,pulse.length+1))]?.headline||Y.weekly?.['1']?.headline||'Week 1','League Desk')}${statCard('Latest active-team average',latest?latest.avg.toFixed(2):'Preseason',latest?`Week ${latest.week}`:'First scores are next')}</div>`;
+    const weekCards=pulse.length?`<div class="pulse-week-grid">${pulse.map(p=>`<article class="pulse-card"><span>WEEK ${p.week}</span><h3>${e(p.high.m)} · ${p.high.s.toFixed(2)}</h3><p>${p.week>14?"Active-team":"League"} avg <b>${p.avg.toFixed(2)}</b></p><dl><div><dt>Closest</dt><dd>${e(gameLabel(p.close))}</dd></div><div><dt>Biggest margin</dt><dd>${Math.abs(num(p.blow.scoreA)-num(p.blow.scoreB)).toFixed(2)}</dd></div><div><dt>Moves entering week</dt><dd>${p.transactions}</dd></div></dl></article>`).join('')}</div>`:`<div class="analytics-empty compact"><b>Week 1 is the first live pulse.</b><p>The timeline already has the draft, collector connection and opening preview; score-based pulse cards appear as soon as the first five finals are imported.</p></div>`;
     const timeline=`<div class="analytics-subsection"><h3>2026 season timeline</h3><div class="league-timeline">${events.map(x=>`<article class="timeline-item timeline-${e(x.kind)}"><div class="timeline-dot"></div><div><span>${e(x.label)}</span><h4>${e(x.title)}</h4><p>${e(x.body)}</p></div></article>`).join('')}</div></div>`;
     return section('pulse','LEAGUE PULSE','Season timeline & weekly pulse',kpis+weekCards+timeline,'')
   }
