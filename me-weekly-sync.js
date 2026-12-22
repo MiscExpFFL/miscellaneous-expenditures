@@ -109,3 +109,4 @@ document.write('<script src="week16-available.js?v=meffl-20261222-w16p2"></scrip
 document.write('<script src="week16-rosters.js?v=meffl-20261222-w16p2"></script>');
 document.write('<script src="week16-completed.js?v=meffl-20261222-w16p2"></script>');
 document.write('<script src="week16-yahoo-data.js?v=meffl-20261222-w16p2"></script>');
+document.write('<script src="week16-models.js?v=meffl-20261222-w16p3"></script>');

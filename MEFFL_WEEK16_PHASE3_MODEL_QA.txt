@@ -1,0 +1,35 @@
+MIS.EXP  |  WEEK 16  |  FORECAST LOCK
+The Yahoo matchup cards were captured Tuesday, December 22 at 6:34 a.m. Pacific, before the next waiver run. All five projections include the starters shown at capture. Christopher’s open kicker slot stays empty.
+
+Two independent calculations agree on 142 fields from Week 15 and 166 fields for Week 16. The prior Power rankings, odds, forecasts, stocks and grades were reproduced before advancing. Current projections match all ten roster totals and Yahoo’s five cards.
+
+The 70 regular-season results still determine seeds, standings, streaks and three-game form. Power uses 25% preseason rating, 20% record, 20% season points scored, 20% projected lineup and 15% last game. Bye teams carry their Week 14 result. The quarterfinals change the latest score only for teams that played.
+
+The 30,000 simulations use seed 20260901, the original strength model and Yahoo’s actual semifinal pairings. Only seeds 1, 2, 4 and 6 can win the title. Seeds 3 and 5 play for fifth. Losing both consolation games leads to the press conference. Each trial yields one champion and one last-place team.
+
+SEED  MANAGER       TITLE    PRESS
+ 1    Tom           34.2%     0.0%
+ 2    Danny         22.9%     0.0%
+ 3    Matt F.        0.0%     0.0%
+ 4    Tommy         28.6%     0.0%
+ 5    Patrick        0.0%     0.0%
+ 6    Matty B.      14.3%     0.0%
+ 7    Christopher    0.0%    20.2%
+ 8    Andrew         0.0%    22.6%
+ 9    Harry          0.0%    23.6%
+10    Owen           0.0%    33.6%
+
+FIVE LOCKED GAMES             ME               YAHOO
+Andrew vs Harry             98.30–103.05      97.78–102.58
+Tommy vs Danny             108.93–115.36     108.49–117.37
+Christopher vs Owen         91.11–108.16      89.36–108.69
+Matty B. vs Tom            100.72–112.32     101.00–112.35
+Patrick vs Matt F.         107.49–105.67     108.39–105.10
+
+The ME score model keeps 90% of Yahoo’s spread and adjusts for the Power gap. It regresses each midpoint 10% toward the league average of 105.111. The bracket simulator uses team strength, so it can favor Tommy across trials while both lineup-based forecasts pick Danny.
+
+Week 15 winner picks were 1–1 for both systems. Across 72 games, ME is 39–33 and Yahoo is 41–31. Mean absolute errors for team scores and margins are 16.40 and 26.04 for ME, 16.57 and 26.11 for Yahoo. All five new locks are ungraded.
+
+Exhaustive legal lineup selection for the four playing teams gives Tommy 155.44, Matty B. 149.80, Matt F. 120.30 and Patrick 118.26. Those lineups would have added 59.30 points in total without reversing a result.
+
+The model audit passed 319 independent checks and 352 runtime comparisons. All 15 earlier prediction snapshots and all earlier model snapshots are unchanged. Replaying the lock leaves the season state intact.

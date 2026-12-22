@@ -176,8 +176,16 @@
       for(const [a,b] of rem){const winner=game(a,b),loser=winner===a?b:a;rec[winner].w++;rec[loser].l++;const sa=88+56*(PRE[a]??.5)+34*(rand()-.5),sb=88+56*(PRE[b]??.5)+34*(rand()-.5);rec[a].pf+=sa;rec[b].pf+=sb;rec[a].pa+=sb;rec[b].pa+=sa;}
       const seeds=[...all].sort((a,b)=>rec[b].w-rec[a].w||rec[b].pf-rec[a].pf||a.localeCompare(b));
       seeds.forEach((t,i)=>{const q=out[t];q.seedSum+=i+1;q.seeds[i+1]++;if(i<6)q.playoff++;if(i<2)q.bye++;});
-      const s=i=>seeds[i-1],q36=game(s(3),s(6)),q45=game(s(4),s(5)),sf1=game(s(1),q45),sf2=game(s(2),q36),champ=game(sf1,sf2);out[champ].title++;
-      const c710=game(s(7),s(10)),c89=game(s(8),s(9)),l1=c710===s(7)?s(10):s(7),l2=c89===s(8)?s(9):s(8),ninthWinner=game(l1,l2),press=ninthWinner===l1?l2:l1;out[press].press++;
+      const s=i=>seeds[i-1];
+      // On the semifinal slate Yahoo has already reseeded the quarterfinal winners.
+      // Keep every published prediction intact and simulate only the remaining path.
+      const opponent=t=>(Y.liveMatchupProjections||[]).find(m=>m.teamA===t||m.teamB===t);
+      const vs=t=>{const m=opponent(t);return !m?null:m.teamA===t?m.teamB:m.teamA;};
+      const actual=Number(Y.week)===16&&vs(s(1))&&vs(s(2));
+      const q36=actual?vs(s(2)):game(s(3),s(6)),q45=actual?vs(s(1)):game(s(4),s(5));
+      const sf1=game(s(1),q45),sf2=game(s(2),q36),champ=game(sf1,sf2);out[champ].title++;
+      const opp7=actual?vs(s(7)):s(10),opp8=actual?vs(s(8)):s(9);
+      const c7=game(s(7),opp7),c8=game(s(8),opp8),l1=c7===s(7)?opp7:s(7),l2=c8===s(8)?opp8:s(8),ninthWinner=game(l1,l2),press=ninthWinner===l1?l2:l1;out[press].press++;
     }
     SIMCACHE=all.map(t=>{const q=out[t];let cum=0,lo=1,hi=10;for(let i=1;i<=10;i++){cum+=q.seeds[i];if(cum/n>=.1){lo=i;break}}cum=0;for(let i=1;i<=10;i++){cum+=q.seeds[i];if(cum/n>=.9){hi=i;break}}return {team:t,manager:managerByTeam(t),playoff:+(100*q.playoff/n).toFixed(1),bye:+(100*q.bye/n).toFixed(1),title:+(100*q.title/n).toFixed(1),press:+(100*q.press/n).toFixed(1),avgSeed:+(q.seedSum/n).toFixed(2),seedLow:lo,seedHigh:hi};});
     return SIMCACHE;
