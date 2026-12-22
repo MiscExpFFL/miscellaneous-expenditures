@@ -1,0 +1,13 @@
+MIS.EXP  |  WEEK 16  |  RELEASE CHECK
+Baseline 1fc5e937f087bc8cff21544b77554ea403a99f0d
+Backup backup-pre-week16-2026-12-22
+Release branch week16-update-2026-12-22
+Cache key meffl-20261222-w16p5
+
+The release check covered 49 rendered views including Weeks 1–17 and all ten franchise files. All 22 data-driven entry points received current asset versions. All 195 local script and style references and 2,454 rendered local page links resolve. Fourteen changed scripts passed syntax checks. All 111 loader entries are unique and the original 103 remain in order. Preloading uses the same file list and preserves synchronous execution. All 27 historic links resolved to a tested route in the navigation test.
+
+The schedule has 72 finals, 144 team result tags, six Week 15 byes and five upcoming games. The archive has 313 receipts. Both playoff displays show the two final scores, the confirmed semifinals, the fifth-place game and the two consolation pairings. Week 17 paths remain conditional. The primer on strength probabilities explains why the lineup forecasts can disagree. The weekly hub, transactions, power and stock pages reflect the Tuesday capture. Waiver priority retains the December 9 verification date.
+
+Repeat checks passed for imports, editorial and forecasts. Ninety additional checks covered the menu, archived links, preload support and fallback, weekly superlatives, game importance, grade counts, acquisition credits, career wins, bracket opponents and all remaining matchups. New files were checked for private account data. Earlier imports, all player captures, the collector, domain and market automation are excluded from the change set.
+
+These are source, generated markup and runtime checks. Live deployment and browser results are recorded separately.

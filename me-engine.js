@@ -202,7 +202,7 @@
   function implications(a,b){
     if(officialRegularSeason()){
       const game=(Y.liveMatchupProjections||[]).find(x=>[x.teamA,x.teamB].includes(a)&&[x.teamA,x.teamB].includes(b));
-      if(game&&Y.week===15)return window.MEFFL_ENGINE.simulate().find(x=>x.team===a)?.need||'Quarterfinal';
+      if(game&&Y.week>=15)return window.MEFFL_ENGINE.simulate().find(x=>x.team===a)?.need||'Quarterfinal';
       return 'The regular-season standings are final.';
     }
     const st=currentStandings(),ga=st.find(x=>x.team===a)?.gp||0,gb=st.find(x=>x.team===b)?.gp||0,gp=Math.max(ga,gb);if(gp<5)return 'Early leverage: build the record and points-for cushion before the standings tighten.';if(gp<11)return 'This result can swing projected seed ranges and the pressure around the six-seed cut.';return 'Every result now hits playoff qualification, bye equity and press-conference risk directly.';}
@@ -221,15 +221,39 @@
   function renderMatchupCard(a,b,week){
     const result=realResults().find(g=>g.week===week&&[g.teamA,g.teamB].includes(a)&&[g.teamA,g.teamB].includes(b));
     const h=matchupHistory(a,b),p=100*winProb(a,b),fav=p>=50?a:b,favPct=Math.round(Math.max(p,100-p));
-    return `<article class="matchup-pro"><div class="matchup-pro-head"><span>WEEK ${esc(week)}</span><span class="rivalry-tag">${esc(h.rivalry)}</span></div><div class="matchup-pro-teams"><div>${badge(a)}<b>${esc(a)}</b><small>${esc(h.ma)}</small><strong>${result?Number(result.teamA===a?result.scoreA:result.scoreB).toFixed(2):Math.round(p)+'%'}</strong></div><div class="matchup-vs">VS</div><div>${badge(b)}<b>${esc(b)}</b><small>${esc(h.mb)}</small><strong>${result?Number(result.teamA===b?result.scoreA:result.scoreB).toFixed(2):Math.round(100-p)+'%'}</strong></div></div>${result?'':`<div class="upset-meter"><span style="width:${p.toFixed(1)}%"></span></div>`}<div class="matchup-history-grid"><div><small>VERIFIED H2H</small><b>${esc(h.ma)} ${h.w}-${h.l} ${esc(h.mb)}</b></div><div><small>PREVIOUS MEETING</small><b>${esc(h.previous)}</b></div><div><small>LARGEST VERIFIED WIN</small><b>${esc(h.biggest)}</b></div><div><small>CURRENT SERIES STREAK</small><b>${esc(h.streak)}</b></div></div>${result?`<div class="scenario-line"><b>FINAL · ${esc(result.scoreA>result.scoreB?result.teamA:result.teamB)}</b> by ${Math.abs(result.scoreA-result.scoreB).toFixed(2)}</div>`:`<div class="scenario-line"><b>${esc(fav)} ${favPct}% favorite.</b> ${esc(implications(a,b))}</div>`}</article>`;
+    return `<article class="matchup-pro"><div class="matchup-pro-head"><span>WEEK ${esc(week)}</span><span class="rivalry-tag">${esc(h.rivalry)}</span></div><div class="matchup-pro-teams"><div>${badge(a)}<b>${esc(a)}</b><small>${esc(h.ma)}</small><strong>${result?Number(result.teamA===a?result.scoreA:result.scoreB).toFixed(2):Math.round(p)+'%'}</strong></div><div class="matchup-vs">VS</div><div>${badge(b)}<b>${esc(b)}</b><small>${esc(h.mb)}</small><strong>${result?Number(result.teamA===b?result.scoreA:result.scoreB).toFixed(2):Math.round(100-p)+'%'}</strong></div></div>${result?'':`<div class="upset-meter"><span style="width:${p.toFixed(1)}%"></span></div>`}<div class="matchup-history-grid"><div><small>VERIFIED H2H</small><b>${esc(h.ma)} ${h.w}-${h.l} ${esc(h.mb)}</b></div><div><small>LATEST MEETING</small><b>${esc(h.previous)}</b></div><div><small>LARGEST VERIFIED WIN</small><b>${esc(h.biggest)}</b></div><div><small>CURRENT SERIES STREAK</small><b>${esc(h.streak)}</b></div></div>${result?`<div class="scenario-line"><b>FINAL · ${esc(result.scoreA>result.scoreB?result.teamA:result.teamB)}</b> by ${Math.abs(result.scoreA-result.scoreB).toFixed(2)}</div>`:`<div class="scenario-line"><b>Team strength · ${esc(fav)} ${favPct}%.</b> ${esc(implications(a,b))}</div>`}</article>`;
   }
   function officialRegularSeason(){const st=currentStandings();return st.length===10&&st.every(x=>x.gp>=14);}
   function seededField(){if(officialRegularSeason())return currentStandings().map(x=>({team:x.team,manager:x.manager,avgSeed:x.seed,seedLow:x.seed,seedHigh:x.seed}));return projectedField();}
-  function postseasonBracket(week=15){
-    const f=seededField(),s=i=>f[i-1]?.team||`Seed ${i}`,label=officialRegularSeason()?'OFFICIAL SEEDS':'PROJECTED FIELD';
-    const title=`<div class="bracket-grid"><div class="bracket-col"><h3>Week 15 · Quarterfinals</h3><div class="bye-box">#1 ${esc(s(1))} — Bye</div><div class="bye-box">#2 ${esc(s(2))} — Bye</div><div class="bracket-game"><span>#3 ${esc(s(3))}</span><b>VS</b><span>#6 ${esc(s(6))}</span></div><div class="bracket-game"><span>#4 ${esc(s(4))}</span><b>VS</b><span>#5 ${esc(s(5))}</span></div></div><div class="bracket-col"><h3>Week 16 · Semifinals</h3><div class="bracket-game"><span>#1 ${esc(s(1))}</span><b>VS</b><span>4/5 winner</span></div><div class="bracket-game"><span>#2 ${esc(s(2))}</span><b>VS</b><span>3/6 winner</span></div></div><div class="bracket-col"><h3>Week 17 · Championship</h3><div class="bracket-game final"><span>Semifinal winner</span><b>VS</b><span>Semifinal winner</span></div></div></div>`;
-    const toilet=`<div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>The loser of the 9th-place game gets the microphone.</p><div class="bracket-grid"><div class="bracket-col"><h3>Week 16 · Projected</h3><div class="bracket-game"><span>#7 ${esc(s(7))}</span><b>VS</b><span>#10 ${esc(s(10))}</span></div><div class="bracket-game"><span>#8 ${esc(s(8))}</span><b>VS</b><span>#9 ${esc(s(9))}</span></div></div><div class="bracket-col"><h3>Week 17 · Ninth place</h3><div class="bracket-game final"><span>Loser of 7/10</span><b>VS</b><span>Loser of 8/9</span></div><div class="small">Lose again and the questions begin.</div></div><div class="bracket-col"><h3>${label}</h3><p class="small">Seeds 7–10 have a Week 15 bye. One consolation win avoids the microphone.</p></div></div></div>`;
-    return `<div class="notice"><b>${label}</b> · Week ${esc(week)} postseason view</div>${title}${toilet}`;
+  function playoffBoard(){
+    const ranks=Object.fromEntries(currentStandings().map(x=>[x.team,x.seed]));
+    const games=(Y.week16YahooData?.data?.matchups||[]).map(m=>{
+      const result=realResults().find(g=>g.week===m.week&&[g.teamA,g.teamB].includes(m.teamA)&&[g.teamA,g.teamB].includes(m.teamB));
+      const side=team=>({team,seed:ranks[team],points:result?Number(result.teamA===team?result.scoreA:result.scoreB):null});
+      const [a,b]=[side(m.teamA),side(m.teamB)].sort((a,b)=>a.seed-b.seed);
+      return {round:m.round,a,b,final:!!result};
+    }).sort((x,y)=>x.a.seed-y.a.seed);
+    return round=>games.filter(g=>g.round===round);
+  }
+  function postseasonBracket(week=16){
+    const rows=playoffBoard(),seeds=currentStandings();
+    const side=(x,y)=>`<span class="${x.points>y.points?'advanced':''}">#${x.seed} ${esc(x.team)}${x.points==null?'':'<strong>'+x.points.toFixed(2)+'</strong>'}</span>`;
+    const list=round=>rows(round).map(({a,b,final})=>`<div class="bracket-game">${side(a,b)}<b>${final?'Final':'VS'}</b>${side(b,a)}</div>`).join('');
+    const future=(a,b)=>`<div class="bracket-game final"><span>${a}</span><b>VS</b><span>${b}</span></div>`;
+    const col=(heading,body)=>`<div class="bracket-col"><h3>${heading}</h3>${body}</div>`;
+    const byes=seeds.filter(x=>x.clinchedBye).map(x=>`<div class="bye-box">#${x.seed} ${esc(x.team)} · Bye</div>`).join('');
+    return `<div class="notice"><b>Official seeds</b> · Yahoo reseeded the winners. No. 1 faces the lowest remaining seed, No. 6.</div>
+      <div class="bracket-grid">
+      ${col('Week 15 · Quarterfinals',byes+list('Quarterfinal'))}
+      ${col('Week 16 · Semifinals',list('Semifinal')+'<h3>Fifth place</h3>'+list('5th Place'))}
+      ${col('Week 17 · Championship',future('1/6 winner','2/4 winner')+'<h3>Third place</h3>'+future('1/6 loser','2/4 loser'))}
+      </div>
+      <div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>One win keeps you away from the microphone. The loser of the ninth-place game takes questions.</p>
+      <div class="bracket-grid">
+      ${col('Week 16 · Consolation',list('Consolation Semifinal'))}
+      ${col('Week 17 · Seventh place',future('7/10 winner','8/9 winner'))}
+      ${col('Week 17 · Ninth place',future('7/10 loser','8/9 loser'))}
+      </div></div>`;
   }
   function renderWarRoomIntel(){
     // Read the public engine surface so a locked model bridge (for example the
@@ -240,7 +264,7 @@
     const powers=engine.powerMetrics?engine.powerMetrics():powerMetrics();
     const pow=Object.fromEntries(powers.map(x=>[x.team,x]));
     const rows=[...sim].sort((a,b)=>a.avgSeed-b.avgSeed);
-    return `<div class="war-grid">${rows.map(r=>{const c=engine.clinchInfo?engine.clinchInfo(r.team):clinchInfo(r.team),sos=engine.remainingSOS?engine.remainingSOS(r.team):remainingSOS(r.team),p=pow[r.team]||{};const seedRange=Number.isFinite(Number(r.seedLow))&&Number.isFinite(Number(r.seedHigh))&&r.seedLow!==''&&r.seedHigh!==''?`${r.seedLow}–${r.seedHigh}`:'—';const chips=[`Playoffs ${r.playoff}%`,`Bye ${r.bye}%`,`Title ${r.title}%`,`Press ${r.press}%`,`Seed #${r.avgSeed}`,`Streak ${streak[r.manager]||'—'}`];if(c.playoffMagic!=null)chips.push(`Magic ${c.playoffMagic}`);if(c.elimination!=null)chips.push(`Elim ${c.elimination}`);const path=engine.likelyOpponent?engine.likelyOpponent(r.team,sim):likelyOpponent(r.team,sim);return `<article class="war-card">${badge(r.team)}<div><p class="eyebrow dark">#${p.powerRank||'—'} POWER · ${esc(r.manager)}</p><h3>${esc(r.team)}</h3><p>${esc(teamNeed(r.team,r))}</p>${Y.currentRosterNeeds?.[r.team]?`<p><b>Roster focus:</b> ${esc(Y.currentRosterNeeds[r.team])}</p>`:''}<div class="war-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="scenario-line"><b>Likely path:</b> ${esc(path)}</div></div></article>`;}).join('')}</div>`;
+    return `<div class="war-grid">${rows.map(r=>{const c=engine.clinchInfo?engine.clinchInfo(r.team):clinchInfo(r.team),sos=engine.remainingSOS?engine.remainingSOS(r.team):remainingSOS(r.team),p=pow[r.team]||{};const seedRange=Number.isFinite(Number(r.seedLow))&&Number.isFinite(Number(r.seedHigh))&&r.seedLow!==''&&r.seedHigh!==''?`${r.seedLow}–${r.seedHigh}`:'—';const chips=[`Playoffs ${r.playoff}%`,`Bye ${r.bye}%`,`Title ${r.title}%`,`Press ${r.press}%`,`Seed #${r.avgSeed}`,`Reg. streak ${streak[r.manager]||'—'}`];if(c.playoffMagic!=null)chips.push(`Magic ${c.playoffMagic}`);if(c.elimination!=null)chips.push(`Elim ${c.elimination}`);const path=engine.likelyOpponent?engine.likelyOpponent(r.team,sim):likelyOpponent(r.team,sim);return `<article class="war-card">${badge(r.team)}<div><p class="eyebrow dark">#${p.powerRank||'—'} POWER · ${esc(r.manager)}</p><h3>${esc(r.team)}</h3><p>${esc(teamNeed(r.team,r))}</p>${Y.currentRosterNeeds?.[r.team]?`<p><b>Roster focus:</b> ${esc(Y.currentRosterNeeds[r.team])}</p>`:''}<div class="war-chips">${chips.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="scenario-line"><b>Week ${Y.week}</b> · ${esc(path)}</div></div></article>`;}).join('')}</div>`;
   }
   function playoffAppearances(){
     const good=new Set(['Quarterfinal','Semifinal','Final','3rd','3rd Place','5th','5th Place']);const by={};
@@ -285,11 +309,11 @@
     const threeYears=(Y.transactionLeaderboard||[]).flatMap(([manager,...counts])=>[0,1].map(i=>({
       manager,first:2023+i,total:counts.slice(i,i+3).reduce((sum,n)=>sum+num(n),0)
     }))).sort((a,b)=>b.total-a.total)[0];
-    if(threeYears)replace('Most moves, three years',{holder:threeYears.manager,number:String(threeYears.total),receipt:`${threeYears.first}–${threeYears.first+2} · through Week ${Number(Y.week)||1} waivers.`});
+    if(threeYears)replace('Most moves, three years',{holder:threeYears.manager,number:String(threeYears.total),receipt:`${threeYears.first}–${threeYears.first+2} · through the Week ${Number(Y.week)||1} snapshot.`});
     const win=[...Object.entries(streaks)].sort((a,b)=>b[1].mw-a[1].mw||a[0].localeCompare(b[0]))[0],loss=[...Object.entries(streaks)].sort((a,b)=>b[1].ml-a[1].ml||a[0].localeCompare(b[0]))[0];
     if(win)replace('Longest regular-season win streak',{holder:win[0],number:String(win[1].mw),receipt:'All seasons combined.'});
     if(loss)replace('Longest regular-season losing streak',{holder:loss[0],number:String(loss[1].ml),receipt:'All seasons combined.'});
     return out;
   }
-  window.MEFFL_ENGINE={esc,badge,meta,managerByTeam,teamByManager,currentStandings,schedule2026,realResults,allGames,series,meetings,matchupHistory,powerMetrics,streaks,remainingSOS,simulate,clinchInfo,likelyOpponent,teamNeed,implications,renderScoreboard,renderMatchupCard,postseasonBracket,renderWarRoomIntel,leaderboardRows,renderLeaderboards,recordWatch,officialRegularSeason};
+  window.MEFFL_ENGINE={esc,badge,meta,managerByTeam,teamByManager,currentStandings,schedule2026,realResults,allGames,series,meetings,matchupHistory,powerMetrics,streaks,remainingSOS,simulate,clinchInfo,likelyOpponent,teamNeed,implications,renderScoreboard,renderMatchupCard,playoffBoard,postseasonBracket,renderWarRoomIntel,leaderboardRows,renderLeaderboards,recordWatch,officialRegularSeason};
 })();
