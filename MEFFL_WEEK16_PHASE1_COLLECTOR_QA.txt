@@ -1,0 +1,29 @@
+MIS.EXP  |  WEEK 16  |  SOURCE AUDIT  |  DECEMBER 22, 2026
+Passed after reconciliation. 3,383 collector checks and an independent review of seeds, final scores, starter totals, transactions, roster continuity and availability.
+MEFFL_2026_W16_WEDNESDAY.json  ·  2026-12-22T14:34:41.352Z
+SHA-256 010e6d84db51913732adff6a2768c044fb4e99fe0a4ae82e2346183e8ad440fc
+Base 1fc5e937f087bc8cff21544b77554ea403a99f0d
+
+The collector ran in Wednesday mode on Tuesday, December 22 at 6:34 a.m. Pacific. This edition reflects the pre-waiver capture.
+Yahoo cards show two Week 15 quarterfinals and six idle teams. Three apparent scores were seeds. The two real scores and all five Week 16 matchups were checked against the source.
+282 roster lines corrected. All 30 team totals reconcile. Christopher left kicker open both weeks. No substitutions.
+The free-agent and waiver tables include J.K. Dobbins at 5.29, recovered from the captured running back list. GP and ranks are weekly.
+Denver and Cincinnati duplicates removed. All seven new moves reconcile the prior ten rosters to both sets of 157 players.
+Yahoo pairs seeds 1 and 6, 2 and 4, 3 and 5, 7 and 10, 8 and 9. The scheduled semifinals supersede the prior fixed-bracket projection. Stable franchise names preserve the historical ledger.
+The playoff cards omit waiver priority. The last verified order is dated December 9. The December 23 waiver run is outside this capture.
+The 70-game regular season is closed. Only the four active teams count toward Week 15 game records. Yahoo postgame projections are separate from the original picks.
+The original validation report is preserved alongside the corrected checks. Raw account text, source URLs and captures are private.
+The pool includes 0 free agents and 100 players on waivers. The ten budgets total $499.
+League PF and PA both equal 15,261.10. 70 wins, 70 losses.
+
+FINAL SEEDS  |  PF / PA  |  FAAB  |  WEEK 16
+ 1  Tom          10-4-0   1742.06 / 1386.56   W-1   $70   Premature Ejleculators
+ 2  Danny        10-4-0   1660.76 / 1481.76   L-1   $88   Wheat Hill Slow Blows
+ 3  Matt F.      10-4-0   1635.98 / 1534.30   W-7   $12   The Breeder
+ 4  Tommy        9-5-0   1602.86 / 1378.10   W-2   $55   MCFISH
+ 5  Patrick      6-8-0   1475.52 / 1645.78   L-4   $93   The Great Communicator
+ 6  Matty B.     6-8-0   1455.20 / 1543.84   L-3   $25   SFPAL Junior 49ers
+ 7  Christopher  6-8-0   1422.12 / 1480.44   L-1   $40   Jelq Me Jeantly
+ 8  Andrew       6-8-0   1387.06 / 1563.16   W-2   $68   SVDBaller
+ 9  Harry        4-10-0   1496.68 / 1599.08   W-1   $43   Bogota Booger Boys
+10  Owen         3-11-0   1382.86 / 1648.08   L-2   $5   Rise of the Pleasure Machines
