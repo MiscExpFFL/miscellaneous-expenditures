@@ -747,3 +747,19 @@ tr:last-child td{border-bottom:0}
 .rushmore-face p{margin:12px 2px 0;font-size:.78rem;line-height:1.48;color:#675d54;text-align:left}
 .rushmore-face span{line-height:1.25}
 @media(max-width:640px){.rushmore-grid{grid-template-columns:1fr}.rushmore-face{padding:22px 14px 16px}.rushmore-face p{font-size:.76rem}}
+
+/* Scored playoff games and named placement rounds */
+#bracket{scroll-margin-top:90px}
+#bracket .bracket-game span{overflow-wrap:anywhere}
+#bracket .bracket-game strong{display:block;font-size:1.16rem;line-height:1.55;font-variant-numeric:tabular-nums}
+#bracket .bracket-game .advanced{color:#890f21;font-weight:850}
+#bracket .bracket-col h3:not(:first-child){margin-top:22px}
+#bracket .toilet-wrap>.eyebrow{color:#ebc779}
+#bracket .toilet-wrap .bracket-col h3{color:#351414}
+#bracket .toilet-wrap .bracket-game{color:#241111}
+#bracket .bracket-game b{color:#62544c}
+#bracket .notice{margin-bottom:16px}
+.projected-bracket-wrap>.projected-bracket-title:not(:first-child){margin-top:16px}
+.mini-bracket-game{font-variant-numeric:tabular-nums}
+.toilet-field-card .mini-bracket-label{color:#f1d59b}
+#weekly-loading{background:#350b0d;color:#fff8e9;font-weight:700;padding:16px 6%}
