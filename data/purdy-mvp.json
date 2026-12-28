@@ -8,10 +8,10 @@
     "payout": 3800
   },
   "liveMarket": {
-    "american": -160,
+    "american": 20,
     "sourceCount": 13
   },
-  "lastMarketMoveAt": "2026-12-27T22:53:24.092Z",
+  "lastMarketMoveAt": "2026-12-28T02:34:07.821Z",
   "history": [
     {
       "at": "2026-09-12T01:16:13.882Z",
@@ -3175,6 +3175,11 @@
     {
       "at": "2026-12-27T22:53:24.092Z",
       "american": -160,
+      "sourceCount": 13
+    },
+    {
+      "at": "2026-12-28T02:34:07.821Z",
+      "american": 20,
       "sourceCount": 13
     }
   ]
