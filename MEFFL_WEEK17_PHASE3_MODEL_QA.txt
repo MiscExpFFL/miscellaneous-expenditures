@@ -1,0 +1,32 @@
+MIS.EXP  |  WEEK 17  |  FORECAST LOCK
+Yahoo’s Wednesday, December 30 capture at 10:44 p.m. Pacific supplied four Week 17 matchup cards and ten full starting lineups. Patrick beat Matt F. 106.04–96.06 for fifth place. Both teams count toward the ten-team projection average of 109.067. Neither has a Week 17 game.
+
+The 70 regular-season results determine seeds, streaks, records and three-game form. Power combines the preseason rating (25%), record (20%), regular-season points scored (20%), current lineup projection (20%) and Week 16 score (15%). Market prices use Power (30%), relative title odds (25%), playoff qualification (20%), byes (10%), Weeks 12–14 form (10%) and draft rank (5%).
+
+SEED  MANAGER       TITLE   PRESS    RK   POWER   STOCK   CHANGE    SIGNAL
+ 1    Tom           51.4%    0.0%    1   85.03   90.51    +0.91    STRONG BUY
+ 2    Danny          0.0%    0.0%    4   71.04   57.98   -16.21    HOLD
+ 3    Matt F.        0.0%    0.0%    3   74.19   53.37    +0.09    HOLD
+ 4    Tommy         48.6%    0.0%    2   80.86   79.01    +1.94    STRONG BUY
+ 5    Patrick        0.0%    0.0%    8   64.86   40.01    +0.40    SPECULATIVE
+ 6    Matty B.       0.0%    0.0%    6   66.65   42.22   -11.27    SPECULATIVE
+ 7    Christopher    0.0%   48.3%    7   66.56   30.52    +0.42    SELL
+ 8    Andrew         0.0%   51.7%    9   64.53   28.80    -0.98    SELL
+ 9    Harry          0.0%    0.0%    5   68.59   28.91    -0.95    SELL
+10    Owen           0.0%    0.0%   10   59.00   22.70    -0.88    SELL
+
+In 30,000 trials with seed 20260901, Tom won 15,411 championships and Tommy won 14,589. Andrew lost the ninth-place game 15,518 times and Christopher lost 14,482. Each trial holds the six playoff berths and two byes fixed. The engine plays the final first and the ninth-place game second, with the higher seed first in each. Third and seventh place cannot affect either probability.
+
+GAME     MATCHUP                         ME               YAHOO
+Final    Tommy vs Tom             112.13–121.94    112.73–123.12
+Third    Danny vs Matty B.        117.42–102.70    118.08–102.26
+Seventh  Harry vs Owen            109.26–104.85    108.69–104.97
+Ninth    Andrew vs Christopher    102.94–101.64    102.38–100.69
+
+The ME forecast moves the Yahoo midpoint 10% toward the league average. It adds 11% of the Power difference to 90% of the Yahoo spread. Both score forecasts favor Andrew, while the strength model gives him a slightly higher chance of finishing last.
+
+Both forecasts went 4–1 in Week 16. Tommy’s win over Danny was the only miss. Across 77 games, ME is 43–34 and Yahoo is 45–32. Mean absolute errors for team scores and margins are 16.16 and 25.07 for ME, 16.32 and 25.18 for Yahoo. All four new games remain ungraded.
+
+Exhaustive legal lineup selection matched all ten Week 16 team reports. Combined gains totaled 183.88 points. Against their opponents’ actual scores, Andrew (103.28), Christopher (94.50) and Matt F. (122.46) could have won. If both teams optimized, only the fifth-place result would change.
+
+The independent model passed 202 checks for Week 15, 208 for Week 16 and 219 for Week 17. All 728 runtime checks passed, including a direct comparison with the unpatched simulation. The prior 16 prediction snapshots and earlier model snapshots are unchanged. Duplicate loads leave the full season state intact, and conflicting locks are preserved.
