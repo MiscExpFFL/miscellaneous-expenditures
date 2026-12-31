@@ -1,0 +1,45 @@
+MIS.EXP  |  WEEK 17  |  SOURCE AUDIT  |  DECEMBER 30, 2026
+Passed after reconciliation. 3,311 checks against 32 Yahoo captures and the Week 16 baseline.
+MEFFL_2026_W17_WEDNESDAY.json  ·  2026-12-31T06:44:50.200Z  ·  Dec 30 at 10:44 p.m. Pacific
+SHA-256 93061dffed75d32400d43c19d70e49b45bdfd8699ef1c50aa50e4881bfb5cba6
+Base 7a0a024fc807e7b7e56069035fdd0a742190dd8a
+
+RESULTS AND LINEUPS
+The collector returned eight standings entries, one matching score, one projected roster and 98 available players. Its five-game expectation was too high for the last postseason week. The original failure report remains in the normalized file. Raw captures and account details remain private.
+All five Week 16 cards confirm the ten seeds and records. Regular-season totals remain fixed at 70 wins, 70 losses and 15,261.10 points each for and against.
+The collector shifted a bye column into scoring fields on nine teams in both weeks. Corrected 278 rows using the original player lines. Both weeks have 90 occupied starting slots. Week 16 has 154 roster entries and Week 17 has 153.
+All 10 scores and 10 postgame projections match the Week 16 cards. The forecast archive keeps the original picks. Eight Week 17 projections match the four scheduled games. Patrick finished fifth and Matt F. sixth. Their two Week 17 totals are idle roster sums only.
+
+SEED  MANAGER       RECORD    PF / PA            W16 SCORE   W16 POSTGAME PROJ   W17 PROJ   W17 OPPONENT
+   1  Tom           10-4-0    1742.06 / 1386.56      132.08              119.30     123.12   Wheat Hill Slow Blows
+   2  Danny         10-4-0    1660.76 / 1481.76       87.24              125.57     118.08   Premature Ejleculators
+   3  Matt F.       10-4-0    1635.98 / 1534.30       96.06              110.98     108.54   Idle
+   4  Tommy         9-5-0     1602.86 / 1378.10      110.34              116.14     112.73   SFPAL Junior 49ers
+   5  Patrick       6-8-0     1475.52 / 1645.78      106.04              110.12     109.21   Idle
+   6  Matty B.      6-8-0     1455.20 / 1543.84      109.20              112.79     102.26   MCFISH
+   7  Christopher   6-8-0     1422.12 / 1480.44       77.84              102.86     100.69   Bogota Booger Boys
+   8  Andrew        6-8-0     1387.06 / 1563.16       80.28               89.19     102.38   Rise of the Pleasure Machines
+   9  Harry         4-10-0    1496.68 / 1599.08       90.14              108.47     108.69   Jelq Me Jeantly
+  10  Owen          3-11-0    1382.86 / 1648.08       93.70              116.24     104.97   SVDBaller
+
+PLAYER POOL
+100 distinct, unrostered players with projections. The pool includes 15 QB, 25 RB, 25 WR, 15 TE, 10 K and 10 DEF. Of these, 93 were free agents, three clear Jan 1 and four clear Jan 2.
+The second RB capture repeats the first. The original RB list restores J.K. Dobbins at 5.34 and Max Hurleman at 2.33. Hurleman qualifies at both WR and RB. GP and projection ranks are weekly.
+
+TRANSACTIONS AND REMAINING BUDGET
+The visible log runs from Dec 23 at 12:57 a.m. through Dec 30 at 1:47 p.m. Pacific. All 25 distinct rows are new since the Dec 22 snapshot. They contain 19 adds, 19 drops and 11 waiver claims, including three $0 claims.
+The export stops during the Dec 23 waiver window. Six player differences remain after replay of the visible log against Week 16. Tom gained Emanuel Wilson and lost Cairo Santos and Josh Williams. Tommy lost Josh Downs. Owen lost Omar Cooper Jr. and Shedeur Sanders. All five departures appear in the available pool. No missing transactions, prices or timestamps were inferred.
+The Week 16 roster already reflects Tommy's Dec 28 Kyle Monangai drop. The remaining 12 visible transactions reconcile all ten completed rosters to the Week 17 snapshot.
+Visible spending of $17 on Dec 23 and $149 on Dec 30 reduces the $499 ledger to a ceiling of $333. The remaining amounts below are upper bounds. The playoff cards lack a new waiver order. Priorities last verified Dec 9 are unchanged in the Dec 16 and Dec 22 files.
+
+MANAGER        DEC 22    SPENT   REMAINING CEILING   DEC 9 PRIORITY
+Tom               $70       $6                 $64                2
+Danny             $88       $5                 $83                1
+Matt F.           $12       $0                 $12               10
+Tommy             $55      $52                  $3                9
+Patrick           $93      $93                  $0                5
+Matty B.          $25       $5                 $20                4
+Christopher       $40       $0                 $40                3
+Andrew            $68       $0                 $68                8
+Harry             $43       $0                 $43                6
+Owen               $5       $5                  $0                7
