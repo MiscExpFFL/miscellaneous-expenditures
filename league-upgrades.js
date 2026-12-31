@@ -42,6 +42,15 @@ function allPlayLuck(){
 function storylineData(){
   const stories=[];const cw=completedWeek(),week=Math.max(1,Number(Y.week)||1),snap=Y.predictionSnapshots?.[String(week)];
   const add=(priority,kicker,title,body,tag='LIVE')=>stories.push({priority,kicker,title,body,tag});
+  if(week===17&&cw===16&&snap?.matchups?.length===4){
+    const edition=Y.weekly[week];
+    add(100,'CHAMPIONSHIP',edition.gameOfWeek,edition.gotwCopy,'1 VS 4');
+    add(99,'THIRD PLACE','Danny vs Matty B.','Both had to watch a Tom advance. Danny gets the nod by 14.72 from ME and 15.82 from Yahoo.','2 VS 6');
+    add(98,'FIFTH PLACE','Patrick gets the last word','Two regular-season losses to Matt F. and then a 106.04–96.06 win when the result decided fifth place.','FINAL');
+    add(97,'SEVENTH PLACE','Harry and Owen are safe','Harry beat Andrew by 9.86. Owen beat Christopher by 15.86. Neither winner has to take questions.','9 VS 10');
+    add(96,'TOILET WATCH','Andrew vs Christopher',edition.toiletWatch,'PRESS');
+    return stories;
+  }
   if(week===16&&cw===15&&snap?.matchups?.length===5){
     const edition=Y.weekly[week],odds=E.simulate(),leader=[...odds].sort((a,b)=>b.title-a.title)[0];
     add(100,'SEMIFINALS','A third meeting for all six','Tom and Matty B., Danny and Tommy, and even the two guys playing for fifth have all seen each other twice already. Each pairing goes back to Weeks 5 and 14.','WEEK 16');
@@ -136,11 +145,11 @@ function stockRows(){
     // 10% bye odds, 10% recent form, 5% preseason roster baseline.
     const price=clamp(.30*power+.25*titleMarket+.20*Number(odds.playoff||0)+.10*Number(odds.bye||0)+.10*form+.05*roster,15,95);
     const s=standings[t.manager]||{};
-    return {manager:t.manager,team:t.team,price,power,signal:stockSignal(price),record:s.gp?`${s.w}-${s.l}`:'0-0',change:null,playoff:Number(odds.playoff||0),bye:Number(odds.bye||0),title:Number(odds.title||0),press:Number(odds.press||0),form};
+    return {manager:t.manager,team:t.team,price,power,signal:stockSignal(price),record:s.gp?`${s.w}-${s.l}`:'0-0',change:Y.currentModelSnapshot?.stock?.find(s=>s.team===t.team)?.change??null,playoff:Number(odds.playoff||0),bye:Number(odds.bye||0),title:Number(odds.title||0),press:Number(odds.press||0),form};
   });
   return rows.sort((a,b)=>b.price-a.price||b.title-a.title||b.playoff-a.playoff);
 }
-function stockHTML(compact=false){const rows=stockRows(),list=compact?rows.slice(0,5):rows;return `<div class="stock-model-note"><b>30,000-run market.</b> Playoff, bye, title and press-conference probabilities come from the same cached simulation used by the Playoff Odds and War Room models.</div><div class="stock-tape">${list.map((r,i)=>`<article class="stock-card"><div class="stock-symbol">${esc((r.manager||'').replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase())}</div><div><span>#${i+1} · ${esc(r.manager)}</span><h3>$${r.price.toFixed(2)}</h3><p>${esc(r.team)} · ${esc(r.record)} · ${esc(r.signal)}</p><small>${r.playoff}% PO · ${r.title}% title · ${r.press}% press</small></div><div class="stock-change flat">LIVE</div></article>`).join('')}</div>${compact?'':`<div class="table-wrap"><table><thead><tr><th>#</th><th>Franchise</th><th>Price</th><th>Power</th><th>Playoffs</th><th>Bye</th><th>Title</th><th>Press risk</th><th>Market signal</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.team)}</b><div class="table-sub">${esc(r.manager)}</div></td><td><b>$${r.price.toFixed(2)}</b></td><td>${r.power.toFixed(1)}</td><td>${r.playoff.toFixed(1)}%</td><td>${r.bye.toFixed(1)}%</td><td>${r.title.toFixed(1)}%</td><td>${r.press.toFixed(1)}%</td><td><b>${esc(r.signal)}</b></td></tr>`).join('')}</tbody></table></div>`}`}
+function stockHTML(compact=false){const rows=stockRows(),list=compact?rows.slice(0,5):rows;return `<div class="stock-model-note"><b>30,000-run market.</b> Playoff, bye, title and press-conference probabilities come from the same cached simulation used by the Playoff Odds and War Room models.</div><div class="stock-tape">${list.map((r,i)=>`<article class="stock-card"><div class="stock-symbol">${esc((r.manager||'').replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase())}</div><div><span>#${i+1} · ${esc(r.manager)}</span><h3>$${r.price.toFixed(2)}</h3><p>${esc(r.team)} · ${esc(r.record)} · ${esc(r.signal)}</p><small>${r.playoff}% PO · ${r.title}% title · ${r.press}% press</small></div><div class="stock-change ${r.change>0?'up':r.change<0?'down':'flat'}" title="Change since the previous snapshot">${r.change==null?'—':(r.change>0?'+':'')+r.change.toFixed(2)}</div></article>`).join('')}</div>${compact?'':`<div class="table-wrap"><table><thead><tr><th>#</th><th>Franchise</th><th>Price</th><th>Power</th><th>Playoffs</th><th>Bye</th><th>Title</th><th>Press risk</th><th>Market signal</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td><b>${esc(r.team)}</b><div class="table-sub">${esc(r.manager)}</div></td><td><b>$${r.price.toFixed(2)}</b></td><td>${r.power.toFixed(1)}</td><td>${r.playoff.toFixed(1)}%</td><td>${r.bye.toFixed(1)}%</td><td>${r.title.toFixed(1)}%</td><td>${r.press.toFixed(1)}%</td><td><b>${esc(r.signal)}</b></td></tr>`).join('')}</tbody></table></div>`}`}
 function mountStocks(){const page=document.body.dataset.page;if(!['home','warroom'].includes(page))return;const html=section('Franchise Stock Market','BUY LOW. TALK HIGH.',stockHTML(page==='home'),'stock-market-section');if(page==='home')beforeFooter(html);else beforeFooter(html)}
 
 // 6) WEEKLY SUPERLATIVES
@@ -241,8 +250,8 @@ function gameImportanceRows(){
   const forecast=Object.fromEntries(forecastRows().map(x=>[`${x.week}|${pair(x.teamA,x.teamB)}`,x]));
   const completed=new Set((E.realResults?E.realResults():[]).map(g=>`${Number(g.week)}|${pair(g.teamA||g.home,g.teamB||g.away)}`));
   for(let week=1;week<=Math.max(14,cw);week++)for(const [a,b] of (sched[String(week)]||[])){
-    const round=week===15?'Quarterfinal':week>15?(Y.liveMatchupProjections||[]).find(g=>g.week===week&&pair(g.teamA,g.teamB)===pair(a,b))?.round:'';
-    const knockout=round==='Semifinal'||round==='Quarterfinal';
+    const round=week===15?'Quarterfinal':week>15?[...Y.results,...Y.liveMatchupProjections].find(g=>g.week===week&&pair(g.teamA,g.teamB)===pair(a,b))?.round:'';
+    const knockout=['Quarterfinal','Semifinal','Final'].includes(round), pressGame=round==='9th Place / Toilet';
     const ma=E.managerByTeam?E.managerByTeam(a):(Y.teams||[]).find(t=>t.team===a)?.manager||a,mb=E.managerByTeam?E.managerByTeam(b):(Y.teams||[]).find(t=>t.team===b)?.manager||b;
     const oa=simBy[a]||{},ob=simBy[b]||{},sa=stBy[a]||{},sb=stBy[b]||{},pa=powBy[a]||{},pb=powBy[b]||{};
     const ser=E.series?E.series(ma,mb):{w:0,l:0,total:0,postW:0,postL:0},post=(ser.postW||0)+(ser.postL||0),total=ser.total||0;
@@ -265,15 +274,15 @@ function gameImportanceRows(){
     const contenderClash=clamp((Number(oa.title||0)+Number(ob.title||0)+.45*(Number(oa.bye||0)+Number(ob.bye||0)))/36,0,1);
     // Quarterfinals guarantee an elimination. Keep the same eight-point
     // clinch weight and cap the season phase at its regular-season maximum.
-    let clinch=knockout?1:0;
+    let clinch=knockout||pressGame?1:0;
     if(!knockout&&week===cw&&done>=8&&E.clinchInfo){for(const team of [a,b]){const c=E.clinchInfo(team)||{};if(c.playoffMagic===1||c.elimination===1)clinch=Math.max(clinch,1);else if((c.playoffMagic!=null&&c.playoffMagic<=2)||(c.elimination!=null&&c.elimination<=2))clinch=Math.max(clinch,.65)}}
     const components={stakes:24*stakes,competitiveness:16*competitive,rivalry:14*rivalry,standings:16*standingsLeverage,seasonPhase:12*phase,contender:10*contenderClash,clinch:8*clinch};
     const score=Math.round(clamp(Object.values(components).reduce((x,y)=>x+y,0),0,100));
     const reasons=round?[round.toUpperCase()]:[];
-    const ranked=[['PLAYOFF LEVERAGE',components.stakes],['CLOSE MATCHUP',components.competitiveness],['RIVALRY',components.rivalry],[round?'SEED GAP':'STANDINGS SWING',components.standings],[knockout?'TITLE ON THE LINE':round==='Consolation Semifinal'?'PRESS RISK':round?'FINAL POSITION':'LATE-SEASON WEIGHT',components.seasonPhase],[knockout?'TITLE ODDS':'TITLE/BYE EQUITY',components.contender],['CLINCH/ELIMINATION',components.clinch]].sort((x,y)=>y[1]-x[1]);
+    const ranked=[['PLAYOFF LEVERAGE',components.stakes],['CLOSE MATCHUP',components.competitiveness],['RIVALRY',components.rivalry],[round?'SEED GAP':'STANDINGS SWING',components.standings],[knockout?'TITLE ON THE LINE':round==='Consolation Semifinal'||pressGame?'PRESS RISK':round?'FINAL POSITION':'LATE-SEASON WEIGHT',components.seasonPhase],[knockout?'TITLE ODDS':'TITLE/BYE EQUITY',components.contender],['CLINCH/ELIMINATION',components.clinch]].sort((x,y)=>y[1]-x[1]);
     for(const [name,val] of ranked)if(val>=5&&reasons.length<3)reasons.push(name);
     const h=E.matchupHistory?E.matchupHistory(a,b):{};
-    rows.push({week,a,b,ma,mb,score,label:importanceLabel(score),components,reasons,series:`${ma} ${ser.w||0}-${ser.l||0} ${mb}`,rivalry:h.rivalry||'',completed:completed.has(`${week}|${pair(a,b)}`),playoffA:Number(oa.playoff||0),playoffB:Number(ob.playoff||0),titleA:Number(oa.title||0),titleB:Number(ob.title||0),pressA:Number(oa.press||0),pressB:Number(ob.press||0)});
+    rows.push({week,a,b,ma,mb,round,score,label:importanceLabel(score),components,reasons,series:`${ma} ${ser.w||0}-${ser.l||0} ${mb}`,rivalry:h.rivalry||'',completed:completed.has(`${week}|${pair(a,b)}`),playoffA:Number(oa.playoff||0),playoffB:Number(ob.playoff||0),titleA:Number(oa.title||0),titleB:Number(ob.title||0),pressA:Number(oa.press||0),pressB:Number(ob.press||0)});
   }
   return rows.sort((a,b)=>b.score-a.score||a.week-b.week||a.a.localeCompare(b.a));
 }
@@ -281,7 +290,7 @@ function importanceBadge(r,small=false){return `<span class="importance-pill imp
 function importanceCard(r,rank){return `<article class="importance-card"><div class="importance-card-head"><span>#${rank} · WEEK ${r.week}</span>${importanceBadge(r)}</div><h3>${esc(r.a)} <span>vs</span> ${esc(r.b)}</h3><p>${esc(r.ma)} vs ${esc(r.mb)} · ${esc(r.series)}</p><div class="importance-reasons">${r.reasons.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="importance-odds">${[r.a,r.b].map((team,i)=>{
     if(r.completed){const g=actualFor(r.week,r.a,r.b);return `<small>${esc(team)} · ${Number(g.teamA===team?g.scoreA:g.scoreB).toFixed(2)} final</small>`;}
     const press=i?r.pressB:r.pressA,title=i?r.titleB:r.titleA;
-    const label=press?press.toFixed(1)+'% press risk':title?title.toFixed(1)+'% title':r.week===16?'Fifth place':(i?r.playoffB:r.playoffA).toFixed(1)+'% playoffs';
+    const label=press?press.toFixed(1)+'% press risk':title?title.toFixed(1)+'% title':r.round||(i?r.playoffB:r.playoffA).toFixed(1)+'% playoffs';
     return `<small>${esc(team)} · ${label}</small>`;
   }).join('')}</div></article>`}
 function importanceBoardHTML(week=null){

@@ -177,6 +177,20 @@
       const seeds=[...all].sort((a,b)=>rec[b].w-rec[a].w||rec[b].pf-rec[a].pf||a.localeCompare(b));
       seeds.forEach((t,i)=>{const q=out[t];q.seedSum+=i+1;q.seeds[i+1]++;if(i<6)q.playoff++;if(i<2)q.bye++;});
       const s=i=>seeds[i-1];
+      // In Week 17 only the final and the ninth-place game can affect these odds.
+      // Use the confirmed cards in seed order and never replay earlier rounds.
+      if(Number(Y.week)===17){
+        const pair=round=>{
+          const m=(Y.liveMatchupProjections||[]).find(x=>x.round===round);
+          if(!m || !out[m.teamA] || !out[m.teamB] || m.teamA===m.teamB)
+            throw new Error('Missing or invalid Week 17 matchup for '+round);
+          return seeds.indexOf(m.teamA)<seeds.indexOf(m.teamB)?[m.teamA,m.teamB]:[m.teamB,m.teamA];
+        };
+        const [a,b]=pair('Final'),[c,d]=pair('9th Place / Toilet');
+        out[game(a,b)].title++;
+        out[game(c,d)===c?d:c].press++;
+        continue;
+      }
       // On the semifinal slate Yahoo has already reseeded the quarterfinal winners.
       // Keep every published prediction intact and simulate only the remaining path.
       const opponent=t=>(Y.liveMatchupProjections||[]).find(m=>m.teamA===t||m.teamB===t);
@@ -227,7 +241,8 @@
   function seededField(){if(officialRegularSeason())return currentStandings().map(x=>({team:x.team,manager:x.manager,avgSeed:x.seed,seedLow:x.seed,seedHigh:x.seed}));return projectedField();}
   function playoffBoard(){
     const ranks=Object.fromEntries(currentStandings().map(x=>[x.team,x.seed]));
-    const games=(Y.week16YahooData?.data?.matchups||[]).map(m=>{
+    const games=[...realResults().filter(m=>m.stage==='Postseason'&&m.week>=15),
+      ...(Y.liveMatchupProjections||[]).filter(m=>m.week>=15)].map(m=>{
       const result=realResults().find(g=>g.week===m.week&&[g.teamA,g.teamB].includes(m.teamA)&&[g.teamA,g.teamB].includes(m.teamB));
       const side=team=>({team,seed:ranks[team],points:result?Number(result.teamA===team?result.scoreA:result.scoreB):null});
       const [a,b]=[side(m.teamA),side(m.teamB)].sort((a,b)=>a.seed-b.seed);
@@ -235,24 +250,23 @@
     }).sort((x,y)=>x.a.seed-y.a.seed);
     return round=>games.filter(g=>g.round===round);
   }
-  function postseasonBracket(week=16){
+  function postseasonBracket(week=Y.week){
     const rows=playoffBoard(),seeds=currentStandings();
     const side=(x,y)=>`<span class="${x.points>y.points?'advanced':''}">#${x.seed} ${esc(x.team)}${x.points==null?'':'<strong>'+x.points.toFixed(2)+'</strong>'}</span>`;
     const list=round=>rows(round).map(({a,b,final})=>`<div class="bracket-game">${side(a,b)}<b>${final?'Final':'VS'}</b>${side(b,a)}</div>`).join('');
-    const future=(a,b)=>`<div class="bracket-game final"><span>${a}</span><b>VS</b><span>${b}</span></div>`;
     const col=(heading,body)=>`<div class="bracket-col"><h3>${heading}</h3>${body}</div>`;
     const byes=seeds.filter(x=>x.clinchedBye).map(x=>`<div class="bye-box">#${x.seed} ${esc(x.team)} · Bye</div>`).join('');
-    return `<div class="notice"><b>Official seeds</b> · Yahoo reseeded the winners. No. 1 faces the lowest remaining seed, No. 6.</div>
+    return `<div class="notice"><b>Official seeds</b> · No. 1 Tom faces No. 4 Tommy for the title. Patrick finished fifth and Matt F. sixth.</div>
       <div class="bracket-grid">
       ${col('Week 15 · Quarterfinals',byes+list('Quarterfinal'))}
       ${col('Week 16 · Semifinals',list('Semifinal')+'<h3>Fifth place</h3>'+list('5th Place'))}
-      ${col('Week 17 · Championship',future('1/6 winner','2/4 winner')+'<h3>Third place</h3>'+future('1/6 loser','2/4 loser'))}
+      ${col('Week 17 · Championship',list('Final')+'<h3>Third place</h3>'+list('3rd Place'))}
       </div>
-      <div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>One win keeps you away from the microphone. The loser of the ninth-place game takes questions.</p>
+      <div class="toilet-wrap"><p class="eyebrow">THE OTHER BRACKET</p><h3>Press-conference path</h3><p>Harry and Owen are safe. The loser of Andrew vs Christopher takes questions.</p>
       <div class="bracket-grid">
       ${col('Week 16 · Consolation',list('Consolation Semifinal'))}
-      ${col('Week 17 · Seventh place',future('7/10 winner','8/9 winner'))}
-      ${col('Week 17 · Ninth place',future('7/10 loser','8/9 loser'))}
+      ${col('Week 17 · Seventh place',list('7th Place'))}
+      ${col('Week 17 · Ninth place',list('9th Place / Toilet'))}
       </div></div>`;
   }
   function renderWarRoomIntel(){
