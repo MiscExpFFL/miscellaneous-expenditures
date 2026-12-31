@@ -1,0 +1,13 @@
+MIS.EXP  |  WEEK 17  |  RELEASE CHECK
+Base 7a0a024fc807e7b7e56069035fdd0a742190dd8a
+Backup backup-pre-week17-2026-12-30
+Release week17-update-2026-12-30
+Cache key meffl-20261230-w17p5
+
+All 49 views rendered, including Weeks 1–17 and all ten franchises. The 22 data-driven HTML entry points have the new cache key. All 195 local dependencies and 2,491 rendered file links resolve. All 14 changed scripts passed syntax checks. The loader preloads the same 119 unique modules that it executes, with the prior 111 in their original order. All 27 legacy redirects resolve to tested routes. A privacy scan found no raw page captures, private links or authentication data in the new modules or normalized export.
+
+The schedule contains 77 finals and four upcoming games. The team pages show 154 final result tags, six Week 15 byes, eight Week 17 opponents and two season finishes. Both brackets show seven completed games and four confirmed matchups. The Week 16 forecast label remains dated December 22 because it is an archived lock. Week 17 is dated Wednesday, December 30. Current FAAB labels show ceilings. The weekly lock, standings and results remain separate.
+
+The final integrated site passed another 134 checks for the loader, redirects, 30,000-trial model outputs, market prices and movements, superlatives, regular-season career wins, record changes, schedule, franchise paths, prediction grading and position eligibility. Owen’s three-year activity record rose from 207 to 216 documented moves. The Scoring Vault is unchanged. All prior imported data, weekly picks, market automation, domain settings and historical assets are preserved.
+
+Deployment and production browser checks are recorded in the release report.
